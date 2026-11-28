@@ -74,6 +74,15 @@ html, body {
   font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button, input {
@@ -591,6 +600,42 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.sidebar-title-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sidebar-close-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 25, 31, 0.45);
+  z-index: 55;
+  display: none;
+}
+
+.sidebar-backdrop.open {
+  display: block;
 }
 
 .sidebar-heading {
@@ -1584,7 +1629,7 @@ button {
 
 .chronic-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 14px;
 }
 
@@ -1710,7 +1755,7 @@ button {
 
 .user-issues-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 14px;
 }
 
@@ -2082,7 +2127,7 @@ button {
 /* Driver Knowledge Hub (Bilinmesi Gerekenler) */
 .article-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 16px;
 }
 
@@ -2195,7 +2240,7 @@ button {
 
 .fuel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 14px;
 }
 
@@ -2539,10 +2584,16 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Design
+   Responsive Design (Tablet & Mobile Optimization)
    ========================================================================== */
 
-@media (max-width: 1200px) {
+@media (max-width: 1240px) {
+  :root {
+    --sidebar-width: 296px;
+  }
+  .main-panel {
+    padding: 18px 20px 44px;
+  }
   .showcase-boxes-grid {
     grid-template-columns: 1fr;
   }
@@ -2569,20 +2620,31 @@ button {
 @media (max-width: 960px) {
   .mobile-menu-btn {
     display: inline-flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
   }
 
   .header-top {
     height: auto;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    flex-wrap: wrap;
-    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px;
   }
 
-  .main-nav {
-    width: 100%;
-    padding-top: 4px;
-    border-top: 1px solid var(--border-subtle);
+  .primary-nav-inner {
+    justify-content: flex-start;
+    padding: 0 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav-link {
+    height: 44px;
+    padding: 0 13px;
+    font-size: 13px;
   }
 
   .workspace {
@@ -2594,11 +2656,11 @@ button {
     top: 0;
     left: 0;
     bottom: 0;
-    height: 100vh;
-    width: min(350px, 90vw);
-    z-index: 60;
+    height: 100dvh;
+    width: min(350px, 88vw);
+    z-index: 65;
     transform: translateX(-100%);
-    transition: transform 0.18s ease;
+    transition: transform 0.2s ease;
     border-right: 1px solid var(--border-strong);
   }
 
@@ -2606,13 +2668,23 @@ button {
     transform: translateX(0);
   }
 
+  .tree-row {
+    min-height: 40px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
   .main-panel {
-    padding: 16px 14px 40px;
+    padding: 16px 16px 40px;
   }
 
   .brand-subtitle,
   .page-tree-prefix {
     display: none;
+  }
+
+  .brand-pkg-tiers {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   }
 }
 
@@ -2624,25 +2696,176 @@ button {
     padding-left: 12px;
     padding-right: 12px;
   }
-  .primary-nav-inner {
-    justify-content: flex-start;
+
+  .main-panel {
+    padding: 14px 12px 36px;
   }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .header-search-input,
+  .sidebar-filter-input,
+  .inline-filter-input,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px;
+  }
+
+  .header-search-input {
+    height: 42px;
+    padding: 0 38px 0 38px;
+  }
+
+  .page-tree-btn {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+
+  .page-tree-dropdown {
+    min-width: 190px;
+    max-width: 78vw;
+  }
+
+  .home-intro,
+  .page-header-card,
+  .directory-header,
+  .dossier-header-card,
+  .contact-card {
+    padding: 15px 14px;
+  }
+
+  .home-intro-title,
+  .page-title,
+  .directory-title,
+  .dossier-title {
+    font-size: 19px;
+  }
+
+  .section-header,
+  .section-body,
+  .brand-pkg-header,
+  .brand-pkg-tiers,
+  .branch-briefing-head,
+  .branch-briefing-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .showcase-box-header,
+  .showcase-row {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .az-btn {
+    min-width: 32px;
+    height: 32px;
+  }
+
+  .filter-pill,
+  .section-tab {
+    min-height: 34px;
+  }
+
+  .pkg-hierarchy {
+    width: 100%;
+    white-space: normal;
+    word-break: break-word;
+  }
+
   .article-grid,
   .fuel-grid,
-  .pkg-grid,
+  .brand-pkg-tiers,
+  .directory-grid,
   .form-grid-2,
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
   .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
+
   .chronic-list,
-  .user-issues-list {
+  .user-issues-list,
+  .branch-chronic-grid,
+  .branch-metrics-grid {
     grid-template-columns: 1fr;
   }
+
   .slider-stage {
-    padding: 20px 48px;
-    min-height: 220px;
+    padding: 18px 44px;
+    min-height: 210px;
+  }
+
+  .slider-nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .slider-nav-prev {
+    left: 8px;
+  }
+
+  .slider-nav-next {
+    right: 8px;
+  }
+
+  .slider-thumbs {
+    padding: 8px 12px;
+  }
+
+  .footer-inner {
+    padding: 22px 14px 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-row-top {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .showcase-row-reason {
+    padding-left: 0;
+  }
+
+  /* Stack specification table rows cleanly on narrow phones */
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-table tr {
+    padding: 8px 12px;
+  }
+
+  .spec-table th {
+    padding: 0 0 2px;
+    font-size: 11.5px;
+  }
+
+  .spec-table td {
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .faq-q-btn {
+    padding: 12px 14px;
+  }
+
+  .faq-q-text {
+    font-size: 13.5px;
   }
 }

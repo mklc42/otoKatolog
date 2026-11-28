@@ -1493,7 +1493,7 @@
         state.expandedIds.add(nodeId);
       }
     } else {
-      els.sidebar.classList.remove('mobile-open');
+      closeMobileSidebar();
     }
 
     if (options.updateHash !== false) {
@@ -1572,10 +1572,77 @@
      7. Event Bindings
      ======================================================================== */
 
+  /* Mobile Drawer Helpers (Backdrop + Close Button + Body Scroll Lock) */
+  let sidebarBackdrop = null;
+
+  function ensureMobileDrawerControls() {
+    if (!sidebarBackdrop) {
+      sidebarBackdrop = document.createElement('div');
+      sidebarBackdrop.className = 'sidebar-backdrop';
+      sidebarBackdrop.setAttribute('aria-hidden', 'true');
+      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+      document.body.appendChild(sidebarBackdrop);
+    }
+
+    const titleRow = els.sidebar ? els.sidebar.querySelector('.sidebar-title-row') : null;
+    if (titleRow && !titleRow.querySelector('.sidebar-close-btn')) {
+      const actionsWrap = document.createElement('div');
+      actionsWrap.className = 'sidebar-title-actions';
+      if (els.collapseAllBtn && els.collapseAllBtn.parentNode === titleRow) {
+        actionsWrap.appendChild(els.collapseAllBtn);
+      }
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'sidebar-close-btn';
+      closeBtn.setAttribute('aria-label', 'Kategorileri Kapat');
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', closeMobileSidebar);
+      actionsWrap.appendChild(closeBtn);
+      titleRow.appendChild(actionsWrap);
+    }
+  }
+
+  function openMobileSidebar() {
+    ensureMobileDrawerControls();
+    els.sidebar.classList.add('mobile-open');
+    sidebarBackdrop.classList.add('open');
+    document.body.classList.add('drawer-open');
+  }
+
+  function closeMobileSidebar() {
+    if (els.sidebar) els.sidebar.classList.remove('mobile-open');
+    if (sidebarBackdrop) sidebarBackdrop.classList.remove('open');
+    document.body.classList.remove('drawer-open');
+  }
+
+  function toggleMobileSidebar() {
+    if (els.sidebar.classList.contains('mobile-open')) closeMobileSidebar();
+    else openMobileSidebar();
+  }
+
   function bindEvents() {
-    els.mobileMenuBtn.addEventListener('click', function () {
-      els.sidebar.classList.toggle('mobile-open');
-    });
+    ensureMobileDrawerControls();
+
+    els.mobileMenuBtn.addEventListener('click', toggleMobileSidebar);
+
+    /* Touch swipe support for schematic slider on mobile & tablet */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    els.mainPanel.addEventListener('touchstart', function (e) {
+      if (!e.target.closest('.slider-stage') || !e.changedTouches.length) return;
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    els.mainPanel.addEventListener('touchend', function (e) {
+      if (!e.target.closest('.slider-stage') || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        state.activeSlideIndex = dx < 0 ? (state.activeSlideIndex + 1) % 3 : (state.activeSlideIndex + 2) % 3;
+        renderMainPanel();
+      }
+    }, { passive: true });
 
     /* Footer category buttons */
     els.siteFooter.addEventListener('click', function (e) {
@@ -1759,6 +1826,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        closeMobileSidebar();
         els.globalSearchDropdown.classList.remove('open');
         if (state.openTreeDropdownLevel !== null) {
           state.openTreeDropdownLevel = null;
