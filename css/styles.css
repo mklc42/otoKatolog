@@ -1719,6 +1719,26 @@ button {
   gap: 10px;
 }
 
+.page-controls-bar.centered {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 14px 4px;
+}
+
+.page-controls-bar.centered .az-bar,
+.page-controls-bar.centered .filter-row {
+  justify-content: center;
+}
+
+.page-controls-bar.centered .inline-filter-input {
+  max-width: 460px;
+  text-align: center;
+}
+
+.page-controls-bar.centered .inline-filter-input:focus {
+  text-align: left;
+}
+
 .filter-row {
   display: flex;
   align-items: center;
@@ -1841,9 +1861,27 @@ button {
 
 .brand-pkg-title-group {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 9px;
   flex-wrap: wrap;
+}
+
+.brand-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.brand-logo-badge svg {
+  width: 22px;
+  height: 22px;
 }
 
 .brand-pkg-name {
@@ -1853,8 +1891,15 @@ button {
   color: var(--ink-primary);
 }
 
+.brand-pkg-sep {
+  color: var(--ink-faint);
+  font-weight: 600;
+  user-select: none;
+}
+
 .brand-pkg-origin {
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 

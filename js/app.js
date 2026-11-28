@@ -98,6 +98,133 @@
     return CATEGORY_ICONS.otomobil;
   }
 
+  /* 22 Crisp Flat Monochrome Geometric SVG Brand Emblems (Offline-Safe, Zero Gradients/Neon) */
+  const BRAND_LOGOS = {
+    'Alfa Romeo':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="11"/>' +
+      '<line x1="14" y1="3.5" x2="14" y2="24.5"/>' +
+      '<line x1="8.5" y1="9" x2="8.5" y2="19"/><line x1="5.5" y1="14" x2="11.5" y2="14"/>' +
+      '<path d="M17.5 8.5c2.2 1.2 2.2 3.2 0 4.5s-2.2 3.3 0 4.5c1.2.7 1.8 1.5 1.8 2.2" stroke-linecap="round"/>' +
+      '</svg>',
+    'Audi':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<circle cx="6.2" cy="14" r="3.8"/><circle cx="11.4" cy="14" r="3.8"/><circle cx="16.6" cy="14" r="3.8"/><circle cx="21.8" cy="14" r="3.8"/>' +
+      '</svg>',
+    'BMW':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="7"/>' +
+      '<line x1="14" y1="7" x2="14" y2="21"/><line x1="7" y1="14" x2="21" y2="14"/>' +
+      '<path d="M14 7 A7 7 0 0 0 7 14 L14 14 Z" fill="currentColor" stroke="none"/>' +
+      '<path d="M14 21 A7 7 0 0 0 21 14 L14 14 Z" fill="currentColor" stroke="none"/>' +
+      '</svg>',
+    'Chevrolet':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 12h7.5v-2.8h5V12H25l-1.8 4h-7.7v2.8h-5V16H4.8L3 12z"/>' +
+      '</svg>',
+    'Citroën':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="6 14 14 7 22 14"/><polyline points="6 21 14 14 22 21"/>' +
+      '</svg>',
+    'Dacia':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="4 9 11.5 9 13 14 11.5 19 4 19"/><polyline points="24 9 16.5 9 15 14 16.5 19 24 19"/>' +
+      '</svg>',
+    'Fiat':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
+      '<rect x="3" y="7" width="22" height="14" rx="2"/>' +
+      '<line x1="7.5" y1="18" x2="10.2" y2="10"/><line x1="11.5" y1="18" x2="14.2" y2="10"/><line x1="15.5" y1="18" x2="18.2" y2="10"/><line x1="19.5" y1="18" x2="21.5" y2="12"/>' +
+      '</svg>',
+    'Ford':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<ellipse cx="14" cy="14" rx="11.5" ry="6.5"/>' +
+      '<text x="14" y="16.8" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="8.2" fill="currentColor" stroke="none">Ford</text>' +
+      '</svg>',
+    'Honda':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 7.5C5 6.1 6.2 5 7.8 5h12.4C21.8 5 23 6.1 23 7.5l-1.4 13c-.2 1.4-1.3 2.5-2.7 2.5H9.1c-1.4 0-2.5-1.1-2.7-2.5L5 7.5z"/>' +
+      '<path d="M9.5 8.5l1.3 11M18.5 8.5l-1.3 11M10.4 15.2h7.2" stroke-width="1.9" stroke-linecap="round"/>' +
+      '</svg>',
+    'Hyundai':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
+      '<ellipse cx="14" cy="14" rx="11.5" ry="7"/>' +
+      '<path d="M8.5 18l3.5-8M16 18l3.5-8M10.2 15.2c2.5-.5 5.1-1.9 7.5-2.4" stroke-width="1.8"/>' +
+      '</svg>',
+    'Kia':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M4 18.5v-9M4 14.5l5.5-5M7.2 12.2l4.3 6.3v-9l4.5 9 4.5-9 3.5 9"/>' +
+      '</svg>',
+    'Mercedes-Benz':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="11"/>' +
+      '<line x1="14" y1="3.5" x2="14" y2="14"/><line x1="14" y1="14" x2="5" y2="19.8"/><line x1="14" y1="14" x2="23" y2="19.8"/>' +
+      '</svg>',
+    'Nissan':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+      '<path d="M6.5 10.2A8.5 8.5 0 0 1 21.5 10.2M21.5 17.8A8.5 8.5 0 0 1 6.5 17.8"/>' +
+      '<rect x="3" y="11" width="22" height="6" rx="1"/>' +
+      '<text x="14" y="15.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="4.6" fill="currentColor" stroke="none">NISSAN</text>' +
+      '</svg>',
+    'Opel':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="9.5"/>' +
+      '<polyline points="2.5 15.5 13 11.5 12 14.8 25.5 12.5"/>' +
+      '</svg>',
+    'Peugeot':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5.5 5h17v10.5c0 4.5-3.5 7.5-8.5 9-5-1.5-8.5-4.5-8.5-9V5z"/>' +
+      '<path d="M10.5 17.5l1.5-5.5 2-2.5 3.5 1.5-1.2 2.5 1.7 4-3.5-1-4 1z" stroke-width="1.4"/>' +
+      '</svg>',
+    'Renault':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">' +
+      '<polygon points="14 3.5 22 14 14 24.5 6 14"/>' +
+      '<polygon points="14 8.5 18 14 14 19.5 10 14"/>' +
+      '</svg>',
+    'Seat':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 7.5H9.5l-2 4h11"/><path d="M19.5 12.8l-11 2.4"/><path d="M7 20.5h11.5l2-4h-11"/>' +
+      '</svg>',
+    'Skoda':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="10.5"/>' +
+      '<path d="M8 16.5c2-4.5 6.5-6.5 12-6.5l-3.5 3.5 2 2.5H8z"/>' +
+      '<circle cx="14.5" cy="13.5" r="1" fill="currentColor" stroke="none"/>' +
+      '</svg>',
+    'Togg':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="5 7 12.2 14 5 21"/><polyline points="23 7 15.8 14 23 21"/>' +
+      '</svg>',
+    'Toyota':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<ellipse cx="14" cy="14" rx="11.5" ry="7.8"/>' +
+      '<ellipse cx="14" cy="14" rx="2.8" ry="7.2"/>' +
+      '<ellipse cx="14" cy="10.5" rx="7.6" ry="2.6"/>' +
+      '</svg>',
+    'Volkswagen':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="11"/>' +
+      '<polyline points="9.2 6.2 14 15.2 18.8 6.2"/>' +
+      '<polyline points="6.2 10.8 10.6 21.2 14 14.2 17.4 21.2 21.8 10.8"/>' +
+      '</svg>',
+    'Volvo':
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="13" cy="15" r="8.5"/>' +
+      '<line x1="19" y1="9" x2="24" y2="4"/><polyline points="19.5 4 24 4 24 8.5"/>' +
+      '<line x1="4.8" y1="15" x2="21.2" y2="15"/>' +
+      '</svg>'
+  };
+
+  function getBrandLogoSvg(brandName) {
+    if (BRAND_LOGOS[brandName]) return BRAND_LOGOS[brandName];
+    const initials = String(brandName || '?').slice(0, 2).toUpperCase();
+    return (
+      '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<circle cx="14" cy="14" r="10.5"/>' +
+      '<text x="14" y="17.5" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9" fill="currentColor" stroke="none">' + esc(initials) + '</text>' +
+      '</svg>'
+    );
+  }
+
   /* 4 Separate Opening Boxes x 8 Vehicles = 32 Real XML Vehicles */
   const HOME_SHOWCASE_GROUPS = [
     {
@@ -602,9 +729,9 @@
 
     let html =
       '<section class="page-header-card">' +
-      '<h1 class="page-title">Markalara Göre Donanım Paketleri (A–Z)</h1>' +
-      '<p class="page-lead">Her markanın boş (giriş), orta, dolu (üst) ve özel sportif paketlerini (AMG Line, M Sport, R-Line, S line, LTZ, Lounge, Highline, Icon vb.) A’dan Z’ye marka başlıkları altında düzenli ve kıyaslanabilir şekilde inceleyin.</p>' +
-      '<div class="page-controls-bar">' +
+      '<h1 class="page-title" style="text-align:center;">Markalara Göre Donanım Paketleri (A–Z)</h1>' +
+      '<p class="page-lead" style="text-align:center;margin:0 auto;">Her markanın boş (giriş), orta, dolu (üst) ve özel sportif paketlerini (AMG Line, M Sport, R-Line, S line, LTZ, Lounge, Highline, Icon vb.) A’dan Z’ye marka başlıkları altında düzenli ve kıyaslanabilir şekilde inceleyin.</p>' +
+      '<div class="page-controls-bar centered">' +
       '<div class="az-bar" aria-label="Marka A-Z Harf Filtresi">' +
       '<button type="button" class="az-btn' + (state.pkgLetter === 'ALL' ? ' active' : '') + '" data-pkg-letter="ALL">Tümü</button>' +
       letters
@@ -646,7 +773,9 @@
             '<article class="brand-pkg-card">' +
             '<div class="brand-pkg-header">' +
             '<div class="brand-pkg-title-group">' +
+            '<span class="brand-logo-badge" title="' + esc(brandObj.brand) + ' logosu">' + getBrandLogoSvg(brandObj.brand) + '</span>' +
             '<h3 class="brand-pkg-name">' + esc(brandObj.brand) + '</h3>' +
+            '<span class="brand-pkg-sep" aria-hidden="true">-</span>' +
             '<span class="brand-pkg-origin">' + esc(brandObj.origin) + '</span>' +
             '</div>' +
             '<div class="pkg-hierarchy">' + esc(brandObj.hierarchy) + '</div>' +
