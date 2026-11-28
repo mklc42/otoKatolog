@@ -21,7 +21,8 @@
     guides: { file: 'bilinmesi-gerekenler.html', title: 'Bilinmesi Gerekenler', group: 'REHBER' },
     fuels: { file: 'yakit-turleri.html', title: 'Vasıta Yakıt Türleri', group: 'REHBER' },
     faq: { file: 'sss.html', title: 'Sıkça Sorulan Sorular', group: 'BİLGİ' },
-    contact: { file: 'iletisim.html', title: 'İletişim', group: 'BİLGİ' }
+    contact: { file: 'iletisim.html', title: 'İletişim', group: 'BİLGİ' },
+    notfound: { file: '404.html', title: '404 — Sayfa Bulunamadı', group: 'HATA' }
   };
 
   /* 10 Crisp Flat Monochrome SVG Category Icons for Left Sidebar (16x16) */
@@ -1424,6 +1425,9 @@
         return;
       case 'contact':
         renderContactPage();
+        return;
+      case 'notfound':
+        /* 404.html renders static fallback HTML inside #mainPanel */
         return;
       case 'node': {
         const node = getNode(state.selectedNodeId);
