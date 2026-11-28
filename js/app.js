@@ -1068,6 +1068,79 @@
      4. Catalog Views: Branch Directory (L1-L6) & Vehicle Dossier (L7)
      ======================================================================== */
 
+  function renderBranchBriefingHtml(node) {
+    if (!node || node.level < 3 || typeof DossierResolver.resolveBranchBriefing !== 'function') {
+      return '';
+    }
+    const brief = DossierResolver.resolveBranchBriefing(node);
+    if (!brief) return '';
+
+    const brandName = node.pathNames && node.pathNames[2] ? node.pathNames[2] : '';
+    const logoHtml = BRAND_LOGOS[brandName]
+      ? '<span class="brand-logo-badge" title="' + esc(brandName) + '">' + BRAND_LOGOS[brandName] + '</span>'
+      : '';
+
+    let html =
+      '<section class="branch-briefing" aria-label="' + esc(brief.badge) + '">' +
+      '<div class="branch-briefing-head">' +
+      '<div class="branch-briefing-title-wrap">' +
+      logoHtml +
+      '<h2 class="branch-briefing-title">' + esc(brief.title) + '</h2>' +
+      '</div>' +
+      '<span class="tag tag-accent">' + esc(brief.badge) + '</span>' +
+      '</div>' +
+      '<div class="branch-briefing-body">' +
+      '<p class="branch-briefing-summary">' + esc(brief.summary) + '</p>';
+
+    if (brief.metrics && brief.metrics.length) {
+      html +=
+        '<div class="branch-metrics-grid">' +
+        brief.metrics
+          .map(function (m) {
+            return (
+              '<div class="branch-metric-cell">' +
+              '<span class="branch-metric-label">' + esc(m[0]) + '</span>' +
+              '<span class="branch-metric-val">' + esc(m[1]) + '</span>' +
+              '</div>'
+            );
+          })
+          .join('') +
+        '</div>';
+    }
+
+    if (brief.chronicPreview && brief.chronicPreview.length) {
+      html +=
+        '<div class="branch-chronic-strip">' +
+        '<h3 class="branch-sub-heading">Bu Seviyede Öne Çıkan Kronik Kontrol Noktaları</h3>' +
+        '<div class="branch-chronic-grid">' +
+        brief.chronicPreview
+          .map(function (ci) {
+            const sev = severityLabel(ci.severity);
+            return (
+              '<article class="chronic-card ' + sev.cardCls + '">' +
+              '<div class="chronic-card-top">' +
+              '<h4 class="chronic-title">' + esc(ci.title) + '</h4>' +
+              '<span class="tag ' + sev.cls + '">' + sev.text + '</span>' +
+              '</div>' +
+              '<div class="chronic-km">Dönem: ' + esc(ci.kmRange || 'Genel') + '</div>' +
+              '<p class="chronic-detail">' + esc(ci.symptoms) + '</p>' +
+              '<div class="chronic-solution"><strong>Önlem:</strong> ' + esc(ci.solution) + '</div>' +
+              '</article>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        '</div>';
+    }
+
+    if (brief.userNote) {
+      html += '<div class="branch-user-note">' + esc(brief.userNote) + '</div>';
+    }
+
+    html += '</div></section>';
+    return html;
+  }
+
   function renderBranchDirectory(node) {
     const nextLevel = node.level + 1;
     const nextLevelMeta = XmlLoader.LEVEL_META[nextLevel];
@@ -1079,13 +1152,21 @@
       '<span class="tag tag-accent">' + esc(node.levelLabel) + '</span>' +
       '</div>' +
       '<h1 class="directory-title">' + esc(node.name) + '</h1>' +
-      '<p class="directory-desc">Bu bölümde yer alan <strong>' + esc(nextLabel) + '</strong> seçeneklerinden birini seçerek araç teknik dosyasına ulaşabilirsiniz.</p>' +
+      '<p class="directory-desc">Bu bölümde yer alan <strong>' + esc(nextLabel) + '</strong> seçeneklerinden birini seçerek ' + (node.level >= 3 ? 'daha fazla detaya inebilir veya araç teknik dosyasına ulaşabilirsiniz.' : 'araç teknik dosyasına ulaşabilirsiniz.') + '</p>' +
       '<div class="directory-stats">' +
       '<span>Doğrudan Alt Birim: <strong>' + formatNumber(node.children.length) + '</strong> ' + esc(nextLabel) + '</span>' +
       '<span>Toplam Versiyon: <strong>' + formatNumber(node.leafCount) + '</strong></span>' +
       '</div>' +
-      '</section>' +
-      '<div class="directory-grid">';
+      '</section>';
+
+    /* Progressive Info Briefing for Levels 3, 4, 5, 6 (NOT shown on Level 1 or Level 2) */
+    const briefingHtml = renderBranchBriefingHtml(node);
+    if (briefingHtml) {
+      html += briefingHtml;
+      html += '<h2 class="directory-sub-heading">Detaya İnmek İçin Alt Seçenekler (' + esc(nextLabel) + ')</h2>';
+    }
+
+    html += '<div class="directory-grid">';
 
     node.children.forEach(function (child) {
       const previewItems = child.children.slice(0, 4);
@@ -1377,9 +1458,9 @@
     const node = getNode(nodeId);
     if (!node) return;
 
-    /* If on a separate HTML page (e.g. donanim-paketleri.html), allow expanding sidebar branches in-place,
-       and navigate to index.html#vasita/<id> when opening a leaf or forced navigation */
-    if (state.pageKind !== 'home' && (node.isLeaf || options.forceCatalogPage)) {
+    /* If on a separate HTML sub-page, allow expanding Level 2 categories in sidebar,
+       and navigate to index.html#vasita/<id> for Level 3+ (brand/model/engine/package/version) or forced catalog nav */
+    if (state.pageKind !== 'home' && (node.level >= 3 || node.isLeaf || options.forceCatalogPage)) {
       window.location.href = 'index.html#vasita/' + encodeURIComponent(nodeId);
       return;
     }

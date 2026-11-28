@@ -710,7 +710,241 @@
     };
   }
 
+  /* ------------------------------------------------------------------------
+     Progressive Branch Briefing Resolver (Levels 3, 4, 5, 6)
+     Level 1 & Level 2 return null (unchanged main category view).
+     ------------------------------------------------------------------------ */
+
+  const BRAND_PROFILES = {
+    'alfa romeo': { origin: 'İtalya', character: 'Sürüş dinamiği, keskin direksiyon tepkisi ve özgün İtalyan tasarımı odaklıdır.', reliability: 'Bakım takvimi aksatılmadığında keyiflidir; Twin Spark varyatör, MultiAir ünitesi ve Selespeed şanzıman düzenli uzman servis ister.' },
+    'audi': { origin: 'Almanya', character: 'Yüksek kabin işçiliği, quattro dört çeker teknolojisi ve sade Alman ergonomisi sunar.', reliability: 'TDI ve güncel TFSI motorlar uzun ömürlüdür; S tronic/DSG şanzıman bakımı ve premium sensör/far onarım maliyetleri göz önünde bulundurulmalıdır.' },
+    'bmw': { origin: 'Almanya', character: 'Arkadan itiş dengesi, sportif sürüş pozisyonu ve ZF8 otomatik şanzıman uyumuyla öne çıkar.', reliability: 'B48/B47 modüler motorlar oldukça dayanıklıdır; eski N13/N47 serilerinde soğutma plastikleri, yağ kaçakları ve triger zinciri kritik kontrol noktalarıdır.' },
+    'byd': { origin: 'Çin', character: 'Kendi ürettiği Blade LFP batarya mimarisi, standart ısı pompası ve zengin donanım seviyesiyle öne çıkar.', reliability: 'Elektrikli ve DM-i hibrit güç aktarma sistemleri yüksek termal güvenlik ve düşük mekanik bakım sunar.' },
+    'chevrolet': { origin: 'ABD / G. Kore', character: 'Dönemine göre güçlü gövde tasarımı ve erişilebilir donanım paketleriyle (LS/LT/LTZ) bilinir.', reliability: 'Özellikle 1.6 atmosferik motorlarda yağ soğutucu contası, termostat ve LPG’de subap hassasiyeti yakından takip edilmelidir.' },
+    'citroen': { origin: 'Fransa', character: 'Yumuşak süspansiyon (Advanced Comfort) ve konfor odaklı aile kullanımı ön plandadır.', reliability: '1.5 BlueHDi’da AdBlue/7mm zincir, 2023 öncesi 1.2 PureTech’te yağ içinde çalışan triger kayışı (wet belt) mutlaka onaylı yağ ile takip edilmelidir.' },
+    'dacia': { origin: 'Romanya / Renault Grubu', character: 'Sade mekanik yapı, yüksek yerden yükseklik ve erişilebilir satın alma/bakım maliyeti sunar.', reliability: 'Renault kökenli 1.5 dCi / 1.3 TCe motorlar sağlamdır; kabin yalıtımı ve sert plastik trimler ekonomik sınıf karakterindedir.' },
+    'fiat': { origin: 'İtalya / Türkiye', character: 'Yaygın servis ağı, ekonomik yedek parça ve Türkiye yol koşullarına uyumlu pratik modeller sunar.', reliability: 'MultiJet dizel ve 1.4 Fire motorlar mekanik olarak kolay tamir edilir; 1.4 Fire’da düzenli yağ seviyesi kontrolü önemlidir.' },
+    'ford': { origin: 'ABD / Almanya / Türkiye', character: 'Sınıf lideri şasi dengesi, keskin direksiyon hissiyatı ve dayanıklı ticari araç altyapısı ile tanınır.', reliability: '1.5 TDCi sağlamdır; 1.5/2.0 EcoBlue motorlarda doğru yağ kodu, AdBlue ve eksantrik/wet-belt bakım aralığına uyulmalıdır.' },
+    'honda': { origin: 'Japonya', character: 'Yüksek devir seven atmosferik i-VTEC motorlar, fabrika LPG uyumu ve güvenilir hibrit sistemler sunar.', reliability: 'Mekanik arıza oranı sektör ortalamasının çok altındadır; düzenli CVT yağı ve LPG’de 40.000 km subap ayarı ile uzun ömürlüdür.' },
+    'hyundai': { origin: 'Güney Kore', character: 'Zengin donanım listesi, modern tasarım, 5 yıl garanti ve geniş benzin/dizel/elektrikli ürün gamı sunar.', reliability: 'MPI atmosferik ve CRDi dizel motorlar oldukça güvenilirdir; kuru 7DCT şanzımanlarda yoğun yokuş trafiği disiplini önerilir.' },
+    'kia': { origin: 'Güney Kore', character: 'Hyundai grubunun güvenilir mekanik altyapısını sportif tasarım ve yüksek donanımla birleştirir.', reliability: 'Mekanik dayanıklılığı yüksektir; elektrikli EV serilerinde ICCU güncellemeleri ve DCT modellerde trafik ısınma uyarısı takip edilmelidir.' },
+    'land rover': { origin: 'Birleşik Krallık', character: 'Üst düzey lüks kabin ve gerçek arazi kabiliyetini bir arada sunan prestijli SUV ailesidir.', reliability: 'Havalı süspansiyon, elektronik modüller ve özellikle 3.0 TDV6/SDV6 dizel motorlarda yüksek bakım/onarım bütçesi gerektirir.' },
+    'mazda': { origin: 'Japonya', character: 'Skyactiv atmosferik motor mühendisliği, klasik tam otomatik şanzıman ve sürücü odaklı ergonomi sunar.', reliability: 'Turbosuz Skyactiv-G benzinli motorlar sektörün en sorunsuz güç üniteleri arasındadır; kaporta/parça tedariği ana akıma göre pahalı olabilir.' },
+    'mercedes-benz': { origin: 'Almanya', character: 'Üstün sürüş konforu, yüksek yalıtım, güvenlik mühendisliği ve prestijli kabin kalitesi sunar.', reliability: 'G-Tronic şanzımanlar ve OM654 motorlar sağlamdır; dizellerde NOx/AdBlue sensörleri ve yetkili servis/far maliyetleri yüksektir.' },
+    'nissan': { origin: 'Japonya', character: 'Crossover (Qashqai/Juke) öncülüğü, e-Power seri hibrit ve sağlam Navara pickup mirasıyla bilinir.', reliability: '1.5 dCi ve 1.3 DIG-T motorlar uyumludur; eski nesil X-Tronic CVT şanzımanlarda 60.000 km yağ değişimi ihmal edilmemelidir.' },
+    'opel': { origin: 'Almanya', character: 'Sert ve dengeli Alman yol tutuşu, AGR ergonomik koltuklar ve güçlü far teknolojisiyle bilinir.', reliability: 'Eski 1.4 Turbo’da termostat/soğutma, güncel Stellantis ortaklı 1.2 Turbo/1.5 D motorlarda onaylı yağ ve triger/zincir takibi önemlidir.' },
+    'peugeot': { origin: 'Fransa', character: 'Dikkat çekici modern tasarım, i-Cockpit sürüş ortamı ve pürüzsüz Aisin EAT8 şanzıman kombinasyonu sunar.', reliability: 'EAT8 tam otomatik şanzıman çok sorunsuzdur; 2023 öncesi 1.2 PureTech wet-belt ve 1.5 BlueHDi AdBlue/7mm zincir en önemli kontrol başlıklarıdır.' },
+    'renault': { origin: 'Fransa / Türkiye', character: 'Ekonomik yakıt tüketimi, yaygın servis ağı ve Türkiye’de yüksek ikinci el likiditesi ile öne çıkar.', reliability: '1.5 dCi ve 1.3 TCe motorlar rüştünü ispatlamıştır; 1.3 TCe’de plastik termostat gövdesi ve 1.5 dCi’da turbo hortumu takip edilmelidir.' },
+    'seat': { origin: 'İspanya / VW Grubu', character: 'Volkswagen MQB platformunu daha dinamik tasarım ve sportif FR karakteriyle sunar.', reliability: 'TSI/eTSI motor ve DSG şanzıman karakteri VW ile ortaktır; düzenli bakım ve DQ200 trafik kullanım disiplini önerilir.' },
+    'skoda': { origin: 'Çekya / VW Grubu', character: 'VW mühendisliğini sınıf lideri bagaj hacmi, geniş diz mesafesi ve pratik çözümlerle birleştirir.', reliability: 'Mekanik altyapı VW ile birebir ortaktır; fiyat/fayda oranı ve aile kullanım ergonomisi oldukça yüksektir.' },
+    'togg': { origin: 'Türkiye', character: 'Yerli mühendislik, uçtan uca dijital kokpit, 180 kW hızlı şarj desteği ve ferah C-SUV kabini sunar.', reliability: 'Elektrikli aktarma mekanik olarak sadedir; OTA yazılım güncellemeleri ve 12V yardımcı akü takibi güncel sürümlerle stabilize edilmiştir.' },
+    'toyota': { origin: 'Japonya / Türkiye', character: 'Dünya çapında güvenilirlik liderliği, kendi kendini şarj eden e-CVT hibrit sistemi ve düşük arıza oranıyla tanınır.', reliability: 'Hibrit batarya fan filtresi temizliği ve 12V akü kontrolü dışında mekanik sorun riski sektörün en düşük seviyesindedir.' },
+    'volkswagen': { origin: 'Almanya', character: 'Dengeli sürüş kalitesi, yüksek ikinci el değeri, ergonomik kabin ve güçlü TDI/TSI motor ailesiyle referans markadır.', reliability: 'MQB şasi ve motor verimliliği çok iyidir; DQ200 kuru kavrama DSG, elektrikli devirdaim ve dizellerde DPF/AdBlue takibi önem taşır.' },
+    'volvo': { origin: 'İsveç', character: 'Üst düzey aktif/pasif güvenlik teknolojileri, İskandinav kabin sadeliği ve uzun yol konforu sunar.', reliability: 'Temel şasi ve motor yapısı güvenilirdir; orijinal yedek parça, sensör kalibrasyonu ve yetkili bakım giderleri premium segment düzeyindedir.' }
+  };
+
+  function collectLeavesUnder(node, limit) {
+    const out = [];
+    function walk(n) {
+      if (limit && out.length >= limit) return;
+      if (n.isLeaf || !n.children || n.children.length === 0) {
+        out.push(n);
+        return;
+      }
+      for (let i = 0; i < n.children.length; i++) {
+        walk(n.children[i]);
+        if (limit && out.length >= limit) return;
+      }
+    }
+    walk(node);
+    return out;
+  }
+
+  function findTrimInfoForBrandAndPackage(brandName, pkgName) {
+    const pc = window.OtoKatalog.PagesContent;
+    if (!pc || !Array.isArray(pc.BRAND_TRIM_GROUPS)) return null;
+    const bLow = norm(brandName);
+    const pLow = norm(pkgName);
+    const brandGroup = pc.BRAND_TRIM_GROUPS.find(function (bg) {
+      return norm(bg.brand) === bLow || bLow.includes(norm(bg.brand));
+    });
+    if (!brandGroup) return null;
+
+    const matchedPkg = brandGroup.packages.find(function (pk) {
+      const nPk = norm(pk.name);
+      return nPk === pLow || nPk.includes(pLow) || pLow.includes(nPk.split(' ')[0]);
+    });
+    return {
+      brandGroup: brandGroup,
+      matchedPkg: matchedPkg || null
+    };
+  }
+
+  function resolveBranchBriefing(branchNode) {
+    /* User rule: Do NOT add briefing on Level 1 (Vasıta) or Level 2 (Otomobil, Arazi/SUV, etc.) */
+    if (!branchNode || branchNode.level < 3 || branchNode.isLeaf) return null;
+
+    const p = branchNode.pathNames || [];
+    const catName = p[1] || 'Vasıta';
+    const l3 = p[2] || '';
+    const l4 = p[3] || '';
+    const l5 = p[4] || '';
+    const l6 = p[5] || '';
+
+    const sampleLeaves = collectLeavesUnder(branchNode, 80);
+    const hpVals = [];
+    const fuelSet = new Set();
+    const gearboxSet = new Set();
+
+    sampleLeaves.forEach(function (lf) {
+      const a = parseAttributesFromPath(lf.pathNames);
+      if (a.hpNum) hpVals.push(Math.round(a.hpNum));
+      if (a.fuel) fuelSet.add(a.fuel);
+      if (a.gearbox && a.gearbox !== 'Manuel / Otomatik') gearboxSet.add(a.gearbox);
+    });
+
+    const hpRange = hpVals.length
+      ? Math.min.apply(null, hpVals) === Math.max.apply(null, hpVals)
+        ? Math.min.apply(null, hpVals) + ' BG'
+        : Math.min.apply(null, hpVals) + ' – ' + Math.max.apply(null, hpVals) + ' BG'
+      : 'Sınıf Standardı';
+
+    const fuelsText = Array.from(fuelSet).slice(0, 4).join(', ') || 'Çeşitli';
+    const gearboxesText = Array.from(gearboxSet).slice(0, 3).join(', ') || 'Manuel / Otomatik';
+
+    /* LEVEL 3: Marka / Grup Briefing */
+    if (branchNode.level === 3) {
+      const profile = BRAND_PROFILES[norm(l3)] || null;
+      const trimMatch = findTrimInfoForBrandAndPackage(l3, '');
+      const highlights = [
+        ['Kategori', catName],
+        ['Model / Seri Sayısı', branchNode.children.length + ' Model'],
+        ['Katalogdaki Güç Aralığı', hpRange],
+        ['Yakıt / Enerji Seçenekleri', fuelsText],
+        ['Şanzıman Aileleri', gearboxesText]
+      ];
+      if (trimMatch && trimMatch.brandGroup) {
+        highlights.push(['Donanım Paket Sıralaması', trimMatch.brandGroup.hierarchy]);
+      }
+
+      return {
+        level: 3,
+        badge: 'Marka Genel Özeti',
+        title: l3 + ' — Marka Teknik ve Güvenilirlik Profili',
+        summary: profile
+          ? profile.character + ' ' + profile.reliability
+          : catName + ' kategorisinde yer alan ' + l3 + ' markasının ' + branchNode.children.length + ' model serisi ve toplam ' + branchNode.leafCount + ' versiyonuna ait genel güç, yakıt ve aktarma özeti. Detaylı teknik veri için aşağıdan bir model seçebilirsiniz.',
+        metrics: highlights,
+        chronicPreview: [],
+        userNote: profile ? 'Genel Değerlendirme (' + profile.origin + '): ' + profile.reliability : null
+      };
+    }
+
+    /* Representative leaf for Levels 4, 5, 6 to pull real curated / engine-aware insights */
+    const repLeaf = sampleLeaves[0];
+    const repDossier = repLeaf ? resolveDossier(repLeaf) : null;
+
+    /* LEVEL 4: Model / Seri Briefing (e.g., Audi > A3, BMW > 3 Serisi) */
+    if (branchNode.level === 4) {
+      const profile = BRAND_PROFILES[norm(l3)] || null;
+      const engineNames = branchNode.children.map(function (c) { return c.name; }).slice(0, 6).join(', ');
+      const metrics = [
+        ['Marka & Model', l3 + ' ' + l4],
+        ['Motor / Alt Seri Seçenekleri', branchNode.children.length + ' Seçenek (' + engineNames + (branchNode.children.length > 6 ? '...' : '') + ')'],
+        ['Güç Aralığı', hpRange],
+        ['Yakıt Seçenekleri', fuelsText],
+        ['Şanzıman Seçenekleri', gearboxesText]
+      ];
+
+      /* Collect unique chronic titles across distinct engine branches (up to 3) */
+      const chronicPreview = [];
+      const seenTitles = new Set();
+      branchNode.children.slice(0, 4).forEach(function (engChild) {
+        const subLeaf = collectLeavesUnder(engChild, 1)[0];
+        if (!subLeaf) return;
+        const d = resolveDossier(subLeaf);
+        (d.chronicIssues || []).forEach(function (ci) {
+          if (!seenTitles.has(ci.title) && chronicPreview.length < 3) {
+            seenTitles.add(ci.title);
+            chronicPreview.push(ci);
+          }
+        });
+      });
+
+      return {
+        level: 4,
+        badge: 'Model Genel Özeti',
+        title: l3 + ' ' + l4 + ' — Model Hakkında Bilinmesi Gerekenler',
+        summary:
+          (repDossier && repDossier.summary ? repDossier.summary + ' ' : '') +
+          (profile ? profile.character : '') +
+          ' Aşağıdan motor / alt seri seçerek ilgili motora özel tam teknik verilere ve kronik detaylara inebilirsiniz.',
+        metrics: metrics,
+        chronicPreview: chronicPreview,
+        userNote: repDossier && repDossier.userIssues && repDossier.userIssues[0]
+          ? 'Öne Çıkan Kullanıcı Geri Bildirimi: ' + repDossier.userIssues[0].title + ' — ' + repDossier.userIssues[0].description
+          : null
+      };
+    }
+
+    /* LEVEL 5: Motor / Alt Seri Briefing (e.g., BMW > 3 Serisi > 320d, Audi > A3 > 1.5 TFSI) */
+    if (branchNode.level === 5) {
+      const pkgNames = branchNode.children.map(function (c) { return c.name; }).join(', ');
+      const metrics = [
+        ['Araç & Motor', l3 + ' ' + l4 + ' · ' + l5],
+        ['Güç / Tork Özeti', (repDossier ? repDossier.powerSummary + ' / ' + repDossier.torqueSummary : hpRange)],
+        ['Yakıt & Karma Tüketim', (repDossier ? repDossier.fuel + ' · ' + repDossier.consumptionSummary : fuelsText)],
+        ['0 - 100 km/s', repDossier ? repDossier.zeroToHundred : '—'],
+        ['Şanzıman Seçenekleri', gearboxesText],
+        ['Sunulan Donanım Paketleri', pkgNames]
+      ];
+
+      return {
+        level: 5,
+        badge: 'Motor & Alt Seri Teknik Özeti',
+        title: l3 + ' ' + l4 + ' ' + l5 + ' — Motor Özellikleri ve Kronik Kontrol Noktaları',
+        summary: repDossier
+          ? repDossier.summary + ' Daha spesifik donanım paketi ve şanzıman versiyonu verileri için aşağıdan bir paket seçebilirsiniz.'
+          : l3 + ' ' + l4 + ' ' + l5 + ' motor alt serisinin öne çıkan teknik ve kronik bilgileri aşağıda özetlenmiştir.',
+        metrics: metrics,
+        chronicPreview: repDossier ? (repDossier.chronicIssues || []).slice(0, 3) : [],
+        userNote: repDossier && repDossier.userIssues && repDossier.userIssues.length
+          ? 'Sık Bildirilen Kullanıcı Konusu: ' + repDossier.userIssues[0].title + ' — ' + repDossier.userIssues[0].advice
+          : null
+      };
+    }
+
+    /* LEVEL 6: Donanım / Paket Briefing (e.g., BMW > 3 Serisi > 320d > M Sport) */
+    const trimInfo = findTrimInfoForBrandAndPackage(l3, l6);
+    const matchedPkg = trimInfo ? trimInfo.matchedPkg : null;
+    const verNames = branchNode.children.map(function (c) { return c.name; }).join(', ');
+
+    const metrics = [
+      ['Seçili Paket', l6 + (matchedPkg ? ' (' + matchedPkg.tierLabel + ')' : '')],
+      ['Motor & Güç', l5 + ' · ' + hpRange],
+      ['Yakıt & Tüketim', repDossier ? repDossier.fuel + ' · ' + repDossier.consumptionSummary : fuelsText],
+      ['Şanzıman & Aktarma', gearboxesText],
+      ['Mevcut Versiyonlar', verNames]
+    ];
+    if (matchedPkg) {
+      metrics.push(['Paket Donanım Özeti', matchedPkg.highlights]);
+    }
+
+    return {
+      level: 6,
+      badge: 'Donanım Paketi & Motor Özeti',
+      title: l3 + ' ' + l4 + ' ' + l5 + ' — ' + l6 + ' Paketi Özeti',
+      summary: matchedPkg
+        ? matchedPkg.note + ' Tam fabrika verileri ve şema galerisi için aşağıdan son versiyonu seçebilirsiniz.'
+        : (repDossier ? repDossier.summary : '') + ' Tam teknik dosya ve fabrika verileri için aşağıdan bir versiyon seçebilirsiniz.',
+      metrics: metrics,
+      chronicPreview: repDossier ? (repDossier.chronicIssues || []).slice(0, 2) : [],
+      userNote: matchedPkg ? 'Paket Hiyerarşisi: ' + trimInfo.brandGroup.hierarchy : null
+    };
+  }
+
   window.OtoKatalog.DossierResolver = {
-    resolveDossier: resolveDossier
+    resolveDossier: resolveDossier,
+    resolveBranchBriefing: resolveBranchBriefing
   };
 })();
