@@ -325,7 +325,6 @@
     sidebarFilterInput: document.getElementById('sidebarFilterInput'),
     collapseAllBtn: document.getElementById('collapseAllBtn'),
     pageTreeList: document.getElementById('pageTreeList'),
-    catalogSummaryBadge: document.getElementById('catalogSummaryBadge'),
     footerStatsText: document.getElementById('footerStatsText'),
     siteFooter: document.getElementById('siteFooter'),
     mainPanel: document.getElementById('mainPanel'),
@@ -1908,7 +1907,6 @@
       const catCount = treeData.root.children.length;
       const totalLeaves = treeData.leafList.length;
       const statText = catCount + ' Kategori · ' + formatNumber(totalLeaves) + ' Versiyon';
-      if (els.catalogSummaryBadge) els.catalogSummaryBadge.textContent = statText;
       if (els.footerStatsText) els.footerStatsText.textContent = statText;
 
       if (state.pageKind === 'home') {
