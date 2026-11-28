@@ -1,9 +1,9 @@
 /* ==========================================================================
    OTOKATALOG — 7-Level XML Catalog Application Controller
+   - Opening Home View: 4 Curated Reliability/Cost Categories (8 Vehicles Each)
+   - Wide Search Banner Above Page Tree
+   - Top Page Tree Bar (without Seviye X/7 indicator)
    - Left Sidebar: 7-level categories loaded from vasita-liste.xml
-   - Top Tree Bar: Interactive 7-level Page Tree (Sayfa Ağacı) with sibling switchers
-   - Main Panel: Branch Directory (Levels 1-6) or Vehicle Dossier (Level 7)
-   - Zero add/upload/edit buttons (pure read-only technical catalog)
    ========================================================================== */
 (function () {
   'use strict';
@@ -11,11 +11,93 @@
   const XmlLoader = window.OtoKatalog.XmlLoader;
   const DossierResolver = window.OtoKatalog.DossierResolver;
 
+  /* 4 Opening Showcase Categories x 8 Vehicles = 32 Real XML Vehicles */
+  const HOME_SHOWCASE_GROUPS = [
+    {
+      id: 'most-chronic',
+      title: 'En Çok Kronik Sorun Yaşanan 8 Araç',
+      shortTitle: 'En Kronik 8 Araç',
+      badgeText: 'Yüksek Kronik Risk',
+      badgeClass: 'tag-high',
+      toneClass: 'tone-high',
+      description: 'Servis ve kullanıcı kayıtlarında motor, şanzıman veya emisyon sisteminde tekrarlayan kritik arızalarıyla dikkat isteyen 8 model.',
+      items: [
+        { brand: 'Peugeot', model: '208', engine: '1.2 PureTech', tag: 'Triger & Yağ Basıncı', reason: 'Yağ içinde çalışan triger kayışının (wet belt) ufalanması ve yağ süzgecini tıkama riski.' },
+        { brand: 'BMW', model: '3 Serisi', engine: '316i', tag: 'Soğutma & Conta', reason: 'N13 motor bloğunda plastik soğutma flanşları, külbütör conta kaçakları ve zincir uzaması.' },
+        { brand: 'Opel', model: 'Astra', engine: '1.4 Turbo', tag: 'Termostat & LSPI', reason: 'Yüksek çalışma sıcaklığına bağlı su flanşı/termostat çatlaması, bobin ve piston kırılması riski.' },
+        { brand: 'Land Rover', model: 'Range Rover Sport', engine: '3.0 TDV6', tag: 'Krank & Havalı Süspansiyon', reason: 'Ağır gövdede krank mili kırılması riski, havalı süspansiyon kompresörü ve elektronik uyarılar.' },
+        { brand: 'Chevrolet', model: 'Cruze', engine: '1.6', tag: 'Yağ Soğutucu & Subap', reason: 'Yağ soğutucu contasından suya yağ karışması, termostat ve LPG’de erken subap erimesi.' },
+        { brand: 'Volkswagen', model: 'Golf', engine: '1.4 TSI', tag: 'DQ200 & Devirdaim', reason: 'Yoğun trafikte kuru kavrama DSG mekatronik basınç tüpü ve elektrikli devirdaim arızaları.' },
+        { brand: 'Peugeot', model: '3008', engine: '1.5 BlueHDi', tag: 'AdBlue & 7mm Zincir', reason: 'AdBlue deposu/pompası UREA geri sayım arızası ve 2022 öncesi 7 mm eksantrik zinciri gevşemesi.' },
+        { brand: 'Alfa Romeo', model: '147', engine: '1.6 TS', tag: 'Varyatör & Selespeed', reason: 'Eksantrik varyatörü sesi, 60 bin km triger hassasiyeti ve Selespeed hidrolik pompa sorunları.' }
+      ]
+    },
+    {
+      id: 'most-reliable',
+      title: 'En Sorunsuz 8 Araç',
+      shortTitle: 'En Sorunsuz 8 Araç',
+      badgeText: 'Yüksek Güvenilirlik',
+      badgeClass: 'tag-low',
+      toneClass: 'tone-low',
+      description: 'Mekanik dayanıklılığı, düşük arıza oranları ve uzun kilometre performansıyla öne çıkan 8 güvenilir model.',
+      items: [
+        { brand: 'Toyota', model: 'Corolla', engine: '1.8 Hybrid', tag: 'e-CVT Hibrit', reason: 'Debriyaj, marş motoru ve kayışı bulunmayan hibrit mimarisiyle sınıfının sorunsuzluk referansı.' },
+        { brand: 'Honda', model: 'Civic', engine: '1.6 i-VTEC', tag: 'Atmosferik & LPG', reason: 'R16 atmosferik motoru ve fabrika LPG uyumuyla 400.000+ km sorunsuz kullanım kapasitesi.' },
+        { brand: 'Toyota', model: 'Yaris', engine: '1.5 Hybrid', tag: 'Şehir İçi Hibrit', reason: 'Minimum hareketli parça aşınması, uzun fren balatası ömrü ve yüksek Japon kalite standardı.' },
+        { brand: 'Mazda', model: '3', engine: '1.5 Skyactiv-G', tag: 'Atmosferik + 6AT', reason: 'Turbosuz yüksek sıkıştırmalı Skyactiv motor ve klasik tam otomatik şanzıman sağlamlığı.' },
+        { brand: 'Hyundai', model: 'i20', engine: '1.4 MPI', tag: 'Basit Atmosferik', reason: 'Çok noktalı enjeksiyonlu atmosferik motoru ve klasik tork konvertörlü şanzımanıyla risksiz kullanım.' },
+        { brand: 'Suzuki', model: 'Swift', engine: '1.2 Hybrid', tag: 'Zincirli Hafif Yapı', reason: 'Hafif gövde, zincirli basit 1.2 motor ve yıllardır kanıtlanmış düşük mekanik arıza oranı.' },
+        { brand: 'Toyota', model: 'Hilux', engine: '2.4 D-4D', tag: 'Merdiven Şasi', reason: 'Zincirli 2GD-FTV motoru ve ağır arazi şasisiyle zorlu koşullarda en yüksek mekanik dayanıklılık.' },
+        { brand: 'Honda', model: 'Jazz', engine: '1.5 e:HEV', tag: 'e:HEV Aktarma', reason: 'Geleneksel şanzımansız elektrik ağırlıklı hibrit sürüşüyle çok düşük arıza ve bakım sıklığı.' }
+      ]
+    },
+    {
+      id: 'minor-manageable',
+      title: 'Ufak Kronikleri Olan, Yönetilebilir 8 Araç',
+      shortTitle: 'Yönetilebilir 8 Araç',
+      badgeText: 'Düşük / Yönetilebilir',
+      badgeClass: 'tag-medium',
+      toneClass: 'tone-med',
+      description: 'Bilinen küçük ve ekonomik kronikleri bulunsa da düzenli takip ve uygun maliyetli parçalarla kolayca sorunsuz yürütülen 8 model.',
+      items: [
+        { brand: 'Fiat', model: 'Egea', engine: '1.4 Fire', tag: 'Yağ Takibi', reason: 'Yüksek devirde hafif yağ eksiltme eğilimi vardır; düzenli kontrol ve doğru yağla maliyetsiz yönetilir.' },
+        { brand: 'Renault', model: 'Clio', engine: '1.0 TCe', tag: 'Wastegate Sesi', reason: 'Turbo aktüatör çubuğu ince zırıltı yapabilir; sürüşü etkilemez ve motor bloğu oldukça dayanıklıdır.' },
+        { brand: 'Renault', model: 'Megane', engine: '1.5 dCi', tag: 'Hortum & Z-Rot', reason: 'Turbo basınç hortumu terlemesi ve Z-rot sesi sık görülür; ucuz ve hızlı çözülen parçalardır.' },
+        { brand: 'Dacia', model: 'Duster', engine: '1.5 Blue dCi', tag: 'Trim & Kelepçe', reason: 'Rüzgar sesi ve hortum kelepçesi gevşemesi gibi ufak detaylar dışında sağlam K9K motor sunar.' },
+        { brand: 'Fiat', model: 'Fiorino', engine: '1.3 Multijet', tag: 'Takoz & Zincir', reason: 'Ön amortisör takozu sesi ve yüksek km zincir değişimi dışında ekonomik ve uzun ömürlüdür.' },
+        { brand: 'Hyundai', model: 'Accent Blue', engine: '1.6 CRDi', tag: 'Direksiyon Burcu', reason: 'Direksiyon tıkırtı burcu (esnek kaplin) çok uygun fiyata yenilenir; motor-şanzıman bloğu sağlamdır.' },
+        { brand: 'Ford', model: 'Focus', engine: '1.5 TDCi', tag: 'Enjektör Pulu', reason: 'Enjektör pulu terlemesi ve devirdaim kontrolü dışında 8 valfli dizel motoru çok dayanıklıdır.' },
+        { brand: 'Renault', model: 'Symbol', engine: '1.5 dCi', tag: 'Ön Takım & Trim', reason: 'Kabin trim sesleri ve basit ön takım burçları dışında en düşük işletme maliyetli seçeneklerdendir.' }
+      ]
+    },
+    {
+      id: 'reliable-but-costly',
+      title: 'Kronik Sorunu Olmayan Ama Masraf Açabilecek 8 Araç',
+      shortTitle: 'Bakım Maliyeti Yüksek 8 Araç',
+      badgeText: 'Yüksek Bakım / Parça Maliyeti',
+      badgeClass: 'tag-cost',
+      toneClass: 'tone-cost',
+      description: 'Temel mekanik yapısı sağlam olmasına rağmen vergi dilimi, premium yedek parça, sensör, lastik veya yetkili bakım giderleri yüksek olan 8 model.',
+      items: [
+        { brand: 'Mercedes-Benz', model: 'E Serisi', engine: 'E 200', tag: 'Premium Servis', reason: 'Temel mekaniği sağlamdır ancak Multibeam far, sensör kalibrasyonu ve yetkili servis maliyetleri yüksektir.' },
+        { brand: 'Volvo', model: 'XC60', engine: '2.0 B5', tag: 'Parça & Kasko', reason: 'Güvenilir platforma sahiptir; fakat orijinal kaporta, radar/kamera ve periyodik bakım kalemleri pahalıdır.' },
+        { brand: 'Lexus', model: 'ES', engine: '300h', tag: '2.5 L MTV & Parça', reason: 'Toyota hibrit güvenilirliğindedir; ancak 2.5 L yüksek MTV dilimi ve nadir gövde parçaları maliyetlidir.' },
+        { brand: 'Porsche', model: 'Macan', engine: '2.0', tag: 'Bakım & Fren', reason: '2.0 turbo motoru dayanıklıdır; fakat Porsche yetkili servis, fren seti ve performans lastikleri yüksek bütçe ister.' },
+        { brand: 'BMW', model: '5 Serisi', engine: '520i', tag: 'RFT & Elektronik', reason: 'Motor ve ZF8 uyumu sorunsuzdur; ancak büyük RFT lastikler, adaptif far ve bakım paketleri masraflıdır.' },
+        { brand: 'Audi', model: 'A6', engine: '40 TDI', tag: 'Quattro & Far', reason: '2.0 TDI uzun yolda oldukça dayanıklıdır; ancak quattro aktarma bakımı, matris far ve sigorta gideri yüksektir.' },
+        { brand: 'Toyota', model: 'RAV4', engine: '2.5 Hybrid', tag: '2.5 L Vergi Dilimi', reason: 'Mekanik arıza oranı çok düşüktür; fakat 2.5 L motor hacmine bağlı yıllık MTV ve büyük lastik gideri yüksektir.' },
+        { brand: 'Mercedes-Benz', model: 'S Serisi', engine: 'S 350 d', tag: 'Amiral Gemisi Parça', reason: 'Uzun ömürlü 6 silindir dizel bloğuna rağmen Airmatic, vakumlu kapı ve gövde parçaları yüksek maliyetlidir.' }
+      ]
+    }
+  ];
+
   const state = {
     treeData: null,
+    viewMode: 'home', // 'home' | 'node'
     selectedNodeId: null,
     expandedIds: new Set(),
     sidebarFilter: '',
+    homeGroupFilter: 'all', // 'all' | group.id
     activeSectionTab: 'all', // 'all' | 'chronic' | 'specs' | 'factory' | 'user'
     activeSlideIndex: 0,
     openTreeDropdownLevel: null
@@ -23,12 +105,12 @@
 
   const els = {
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+    homeBrandBtn: document.getElementById('homeBrandBtn'),
     sidebar: document.getElementById('sidebar'),
     categoryTree: document.getElementById('categoryTree'),
     sidebarFilterInput: document.getElementById('sidebarFilterInput'),
     collapseAllBtn: document.getElementById('collapseAllBtn'),
     pageTreeList: document.getElementById('pageTreeList'),
-    pageTreeDepth: document.getElementById('pageTreeDepth'),
     catalogSummaryBadge: document.getElementById('catalogSummaryBadge'),
     mainPanel: document.getElementById('mainPanel'),
     globalSearchInput: document.getElementById('globalSearchInput'),
@@ -44,6 +126,18 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function norm(str) {
+    return String(str || '')
+      .toLocaleLowerCase('tr')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ş/g, 's')
+      .replace(/ı/g, 'i')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .trim();
   }
 
   function getNode(id) {
@@ -71,17 +165,93 @@
     return { text: 'Orta Risk', cls: 'tag-medium', cardCls: 'severity-medium' };
   }
 
+  /* Resolve each of the 32 showcase items to an exact Level-7 leaf node in vasita-liste.xml */
+  function resolveShowcaseNode(item) {
+    if (!state.treeData) return null;
+    const bQ = norm(item.brand);
+    const mQ = norm(item.model);
+    const eQ = norm(item.engine);
+    const leaves = state.treeData.leafList;
+
+    /* Exact Level 3 (brand) + Level 4 (model) + Level 5 (engine) match */
+    let exact = leaves.find(function (leaf) {
+      const p = leaf.pathNames;
+      return (
+        norm(p[2]) === bQ &&
+        norm(p[3]) === mQ &&
+        norm(p[4]).includes(eQ)
+      );
+    });
+    if (exact) return exact;
+
+    /* Relaxed match across path */
+    return leaves.find(function (leaf) {
+      const p = leaf.pathNames;
+      return (
+        norm(p[2]).includes(bQ) &&
+        norm(p[3]).includes(mQ) &&
+        norm(p.join(' ')).includes(eQ)
+      );
+    }) || null;
+  }
+
   /* ========================================================================
-     1. Top Page Tree Bar (Sayfa Ağacı — 7-Level Interactive Tree)
+     1. Top Page Tree Bar (Sayfa Ağacı — Without Seviye X/7 Indicator)
      ======================================================================== */
 
   function renderPageTree() {
+    if (!state.treeData) return;
+
+    /* Always start with Ana Sayfa root chip */
+    const isHome = state.viewMode === 'home';
+    let html =
+      '<li class="page-tree-node">' +
+      '<div class="page-tree-chip-group' + (isHome ? ' current' : '') + '">' +
+      '<button type="button" class="page-tree-btn" data-go-home>' +
+      '<span class="page-tree-lvl">ANA</span>' +
+      '<span>Öne Çıkan 4 Liste</span>' +
+      '</button>' +
+      '</div>' +
+      '</li>';
+
+    if (isHome) {
+      const root = state.treeData.root;
+      const isDdOpen = state.openTreeDropdownLevel === 2;
+      html +=
+        '<li class="page-tree-sep" aria-hidden="true">›</li>' +
+        '<li class="page-tree-node">' +
+        '<div class="page-tree-chip-group">' +
+        '<button type="button" class="page-tree-btn" data-tree-select="' + esc(root.id) + '">' +
+        '<span class="page-tree-lvl">S1</span>' +
+        '<span>' + esc(root.name) + '</span>' +
+        '</button>' +
+        '<button type="button" class="page-tree-sibling-btn" data-tree-dd="2" aria-label="Kategori seç" aria-expanded="' + (isDdOpen ? 'true' : 'false') + '">▾</button>' +
+        '</div>' +
+        '<div class="page-tree-dropdown' + (isDdOpen ? ' open' : '') + '" role="menu">' +
+        root.children
+          .map(function (cat) {
+            return (
+              '<button type="button" class="page-tree-dd-item" data-tree-select="' + esc(cat.id) + '">' +
+              '<span>' + esc(cat.name) + '</span>' +
+              '<span class="page-tree-dd-count">' + formatNumber(cat.leafCount) + '</span>' +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>' +
+        '</li>';
+
+      els.pageTreeList.innerHTML = html;
+      return;
+    }
+
     const selected = getNode(state.selectedNodeId);
-    if (!selected) return;
+    if (!selected) {
+      els.pageTreeList.innerHTML = html;
+      return;
+    }
 
     const pathNodes = selected.pathIds.map(getNode).filter(Boolean);
-    let html = '';
-
     pathNodes.forEach(function (node, idx) {
       const isLast = idx === pathNodes.length - 1;
       const parent = node.parentId ? getNode(node.parentId) : null;
@@ -89,10 +259,7 @@
       const hasSiblings = siblings.length > 1;
       const isDdOpen = state.openTreeDropdownLevel === node.level;
 
-      if (idx > 0) {
-        html += '<li class="page-tree-sep" aria-hidden="true">›</li>';
-      }
-
+      html += '<li class="page-tree-sep" aria-hidden="true">›</li>';
       html +=
         '<li class="page-tree-node">' +
         '<div class="page-tree-chip-group' + (isLast ? ' current' : '') + '">' +
@@ -125,8 +292,6 @@
     });
 
     els.pageTreeList.innerHTML = html;
-    els.pageTreeDepth.textContent =
-      'Seviye ' + selected.level + ' / 7 · ' + selected.levelLabel;
   }
 
   /* ========================================================================
@@ -144,7 +309,7 @@
 
   function renderSidebarNode(node, filterQ) {
     const isExpanded = Boolean(filterQ) || state.expandedIds.has(node.id);
-    const isSelected = state.selectedNodeId === node.id;
+    const isSelected = state.viewMode === 'node' && state.selectedNodeId === node.id;
     const isLeaf = node.isLeaf || node.children.length === 0;
 
     let visibleChildren = node.children;
@@ -168,7 +333,6 @@
 
     if (!isLeaf && isExpanded && visibleChildren.length > 0) {
       html += '<div class="tree-children" role="group">';
-      /* Cap filtered rendering softly only if query is extremely broad at deep level */
       for (let i = 0; i < visibleChildren.length; i++) {
         html += renderSidebarNode(visibleChildren[i], filterQ);
       }
@@ -184,7 +348,7 @@
     const root = state.treeData.root;
     const q = state.sidebarFilter.trim().toLocaleLowerCase('tr');
 
-    let categories = root.children; // Level 2: Otomobil, Arazi/SUV & Pickup, Motosiklet, ...
+    let categories = root.children;
     if (q) {
       categories = categories.filter(function (cat) {
         return nodeMatchesFilter(cat, q);
@@ -205,7 +369,76 @@
   }
 
   /* ========================================================================
-     3. Right Main Panel — Branch Directory (Levels 1-6)
+     3. Right Main Panel — Opening Home View (4 Curated Categories x 8 Cars)
+     ======================================================================== */
+
+  function renderHomeShowcase() {
+    const activeFilter = state.homeGroupFilter;
+
+    let html =
+      '<section class="home-intro">' +
+      '<h1 class="home-intro-title">Vasıta Güvenilirlik ve Kronik Sorun Özeti</h1>' +
+      '<p class="home-intro-desc">Yukarıdaki arama çubuğundan veya soldaki 7 katmanlı vasıta kategorilerinden dilediğiniz aracı açabilir, ya da aşağıda kronik risk ve bakım maliyetine göre derlenmiş 4 temel kategorideki 32 aracın teknik dosyasına doğrudan ulaşabilirsiniz.</p>' +
+      '<div class="home-filter-bar" role="tablist" aria-label="Öne Çıkan Listeler">' +
+      '<button type="button" class="home-filter-btn' + (activeFilter === 'all' ? ' active' : '') + '" data-home-filter="all">Tüm Listeler (32 Araç)</button>' +
+      HOME_SHOWCASE_GROUPS
+        .map(function (g) {
+          return (
+            '<button type="button" class="home-filter-btn' + (activeFilter === g.id ? ' active' : '') + '" data-home-filter="' + esc(g.id) + '">' +
+            esc(g.shortTitle) +
+            '</button>'
+          );
+        })
+        .join('') +
+      '</div>' +
+      '</section>' +
+      '<div class="showcase-stack">';
+
+    HOME_SHOWCASE_GROUPS.forEach(function (group) {
+      const hiddenCls = activeFilter !== 'all' && activeFilter !== group.id ? ' hidden' : '';
+      html +=
+        '<section class="showcase-group' + hiddenCls + '" id="group-' + esc(group.id) + '">' +
+        '<div class="showcase-group-header ' + group.toneClass + '">' +
+        '<div>' +
+        '<h2 class="showcase-group-title">' + esc(group.title) + '</h2>' +
+        '<p class="showcase-group-desc">' + esc(group.description) + '</p>' +
+        '</div>' +
+        '<span class="tag ' + group.badgeClass + '">' + esc(group.badgeText) + ' · 8 Araç</span>' +
+        '</div>' +
+        '<div class="showcase-grid">';
+
+      group.items.forEach(function (item, idx) {
+        const leaf = resolveShowcaseNode(item);
+        const nodeId = leaf ? leaf.id : '';
+        const rankStr = '#' + (idx < 9 ? '0' + (idx + 1) : (idx + 1));
+
+        html +=
+          '<button type="button" class="showcase-card" data-open-node="' + esc(nodeId) + '">' +
+          '<div class="showcase-card-head">' +
+          '<span class="showcase-rank">' + rankStr + '</span>' +
+          '<span class="tag">' + esc(item.tag) + '</span>' +
+          '</div>' +
+          '<div>' +
+          '<h3 class="showcase-card-title">' + esc(item.brand + ' ' + item.model) + '</h3>' +
+          '<div class="showcase-card-engine">' + esc(item.engine) + '</div>' +
+          '</div>' +
+          '<p class="showcase-card-reason">' + esc(item.reason) + '</p>' +
+          '<div class="showcase-card-foot">' +
+          '<span>Teknik Dosyayı İncele</span>' +
+          '<span aria-hidden="true">→</span>' +
+          '</div>' +
+          '</button>';
+      });
+
+      html += '</div></section>';
+    });
+
+    html += '</div>';
+    els.mainPanel.innerHTML = html;
+  }
+
+  /* ========================================================================
+     4. Right Main Panel — Branch Directory (Levels 1-6)
      ======================================================================== */
 
   function renderBranchDirectory(node) {
@@ -216,14 +449,13 @@
     let html =
       '<section class="directory-header">' +
       '<div class="directory-kicker">' +
-      '<span class="tag tag-accent">Seviye ' + node.level + ' · ' + esc(node.levelLabel) + '</span>' +
-      '<span class="tag">vasita-liste.xml</span>' +
+      '<span class="tag tag-accent">' + esc(node.levelLabel) + '</span>' +
       '</div>' +
       '<h1 class="directory-title">' + esc(node.name) + '</h1>' +
-      '<p class="directory-desc">Bu katmanda yer alan <strong>' + esc(nextLabel) + '</strong> seçeneklerinden birini seçerek 7 katmanlı vasıta ağacında ilerleyebilirsiniz.</p>' +
+      '<p class="directory-desc">Bu bölümde yer alan <strong>' + esc(nextLabel) + '</strong> seçeneklerinden birini seçerek araç teknik dosyasına ulaşabilirsiniz.</p>' +
       '<div class="directory-stats">' +
       '<span>Doğrudan Alt Birim: <strong>' + formatNumber(node.children.length) + '</strong> ' + esc(nextLabel) + '</span>' +
-      '<span>Toplam Seviye-7 Versiyon: <strong>' + formatNumber(node.leafCount) + '</strong></span>' +
+      '<span>Toplam Versiyon: <strong>' + formatNumber(node.leafCount) + '</strong></span>' +
       '</div>' +
       '</section>' +
       '<div class="directory-grid">';
@@ -236,7 +468,7 @@
         '<button type="button" class="directory-card" data-open-node="' + esc(child.id) + '">' +
         '<div class="directory-card-top">' +
         '<span class="directory-card-title">' + esc(child.name) + '</span>' +
-        '<span class="tree-count">' + (child.isLeaf ? 'S7' : formatNumber(child.leafCount)) + '</span>' +
+        '<span class="tree-count">' + (child.isLeaf ? 'Detay' : formatNumber(child.leafCount)) + '</span>' +
         '</div>' +
         '<div class="directory-card-sub">' +
         esc(child.levelLabel) +
@@ -262,7 +494,7 @@
   }
 
   /* ========================================================================
-     4. Right Main Panel — Level 7 Vehicle Technical Dossier + Clean Slider
+     5. Right Main Panel — Level 7 Vehicle Technical Dossier + Clean Slider
      ======================================================================== */
 
   function renderSpecTable(title, rows) {
@@ -341,7 +573,7 @@
       '<span class="tag ' + risk.cls + '">' + risk.text + '</span>' +
       '</div>' +
       '<h1 class="dossier-title">' + esc(dossier.title) + '</h1>' +
-      '<p class="dossier-version-line">Seviye 7 Versiyon: ' + esc(dossier.versionLabel) + '</p>' +
+      '<p class="dossier-version-line">Versiyon: ' + esc(dossier.versionLabel) + '</p>' +
       '<p class="dossier-summary">' + esc(dossier.summary) + '</p>' +
       '</div>' +
       '<div class="tag mono">' + esc(dossier.years) + '</div>' +
@@ -356,10 +588,8 @@
       '</div>' +
       '</section>';
 
-    /* Clean Read-Only Slider */
     html += renderCleanSlider(dossier);
 
-    /* Section Filter Tabs */
     html +=
       '<div class="section-tabs" role="tablist" aria-label="Teknik Dosya Bölümleri">' +
       '<button type="button" class="section-tab' + (tab === 'all' ? ' active' : '') + '" data-section-tab="all">Tüm Bölümler</button>' +
@@ -371,7 +601,6 @@
 
     html += '<div class="dossier-sections">';
 
-    /* 1. Kronik Sorunlar */
     const hideChronic = tab !== 'all' && tab !== 'chronic' ? ' hidden' : '';
     html +=
       '<section class="dossier-section' + hideChronic + '" id="sec-chronic">' +
@@ -403,7 +632,6 @@
       '</div>' +
       '</section>';
 
-    /* 2. Teknik Özellikler */
     const hideSpecs = tab !== 'all' && tab !== 'specs' ? ' hidden' : '';
     html +=
       '<section class="dossier-section' + hideSpecs + '" id="sec-specs">' +
@@ -422,7 +650,6 @@
       '</div>' +
       '</section>';
 
-    /* 3. Fabrika Verileri */
     const hideFactory = tab !== 'all' && tab !== 'factory' ? ' hidden' : '';
     html +=
       '<section class="dossier-section' + hideFactory + '" id="sec-factory">' +
@@ -441,7 +668,6 @@
       '</div>' +
       '</section>';
 
-    /* 4. Kullanıcıların Sık Karşılaştığı Sorunlar */
     const hideUser = tab !== 'all' && tab !== 'user' ? ' hidden' : '';
     html +=
       '<section class="dossier-section' + hideUser + '" id="sec-user">' +
@@ -482,8 +708,15 @@
   }
 
   function renderMainPanel() {
+    if (state.viewMode === 'home') {
+      renderHomeShowcase();
+      return;
+    }
     const node = getNode(state.selectedNodeId);
-    if (!node) return;
+    if (!node) {
+      renderHomeShowcase();
+      return;
+    }
     if (node.isLeaf || node.children.length === 0) {
       renderLeafDossier(node);
     } else {
@@ -492,15 +725,29 @@
   }
 
   /* ========================================================================
-     5. Selection & Navigation
+     6. Navigation Actions
      ======================================================================== */
+
+  function goHome(scrollToTop) {
+    state.viewMode = 'home';
+    state.selectedNodeId = null;
+    state.openTreeDropdownLevel = null;
+    els.sidebar.classList.remove('mobile-open');
+    renderPageTree();
+    renderSidebar();
+    renderMainPanel();
+    if (scrollToTop !== false) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   function selectNode(nodeId, opts) {
     const options = opts || {};
     const node = getNode(nodeId);
     if (!node) return;
 
-    const wasAlreadySelected = state.selectedNodeId === nodeId;
+    const wasAlreadySelected = state.viewMode === 'node' && state.selectedNodeId === nodeId;
+    state.viewMode = 'node';
     state.selectedNodeId = nodeId;
     state.openTreeDropdownLevel = null;
 
@@ -508,7 +755,6 @@
       state.activeSlideIndex = 0;
     }
 
-    /* Always expand ancestor path so selected node is visible in left sidebar */
     node.pathIds.forEach(function (ancId) {
       if (ancId !== nodeId) {
         state.expandedIds.add(ancId);
@@ -539,7 +785,7 @@
   }
 
   /* ========================================================================
-     6. Global Search Across All 2,733 XML Leaf Versions
+     7. Global Search Across All XML Leaf Versions
      ======================================================================== */
 
   function runGlobalSearch(query) {
@@ -567,13 +813,13 @@
       }
       if (ok) {
         matches.push(leaf);
-        if (matches.length >= 18) break;
+        if (matches.length >= 20) break;
       }
     }
 
     if (matches.length === 0) {
       els.globalSearchDropdown.innerHTML =
-        '<div class="search-empty">"' + esc(query) + '" ile eşleşen versiyon bulunamadı.</div>';
+        '<div class="search-empty">"' + esc(query) + '" ile eşleşen araç veya versiyon bulunamadı.</div>';
     } else {
       els.globalSearchDropdown.innerHTML = matches
         .map(function (leaf) {
@@ -593,7 +839,7 @@
   }
 
   /* ========================================================================
-     7. Event Bindings
+     8. Event Bindings
      ======================================================================== */
 
   function bindEvents() {
@@ -601,34 +847,35 @@
       els.sidebar.classList.toggle('mobile-open');
     });
 
-    /* Left Sidebar Tree Clicks */
+    els.homeBrandBtn.addEventListener('click', function () {
+      goHome(true);
+    });
+
     els.categoryTree.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-sidebar-node]');
       if (!btn) return;
-      const id = btn.getAttribute('data-sidebar-node');
-      selectNode(id, { toggleIfBranch: true });
+      selectNode(btn.getAttribute('data-sidebar-node'), { toggleIfBranch: true });
     });
 
-    /* Sidebar Filter */
     els.sidebarFilterInput.addEventListener('input', function () {
       state.sidebarFilter = els.sidebarFilterInput.value;
       renderSidebar();
     });
 
-    /* Collapse All Button */
     els.collapseAllBtn.addEventListener('click', function () {
       state.expandedIds.clear();
       if (state.treeData) {
         state.expandedIds.add(state.treeData.root.id);
-        selectNode(state.treeData.root.id, { toggleIfBranch: false });
-        state.expandedIds.clear();
-        state.expandedIds.add(state.treeData.root.id);
-        renderSidebar();
       }
+      goHome(true);
     });
 
-    /* Top Page Tree Bar Clicks & Sibling Dropdowns */
     els.pageTreeList.addEventListener('click', function (e) {
+      if (e.target.closest('[data-go-home]')) {
+        goHome(true);
+        return;
+      }
+
       const ddBtn = e.target.closest('[data-tree-dd]');
       if (ddBtn) {
         e.stopPropagation();
@@ -640,16 +887,22 @@
 
       const selBtn = e.target.closest('[data-tree-select]');
       if (selBtn) {
-        const id = selBtn.getAttribute('data-tree-select');
-        selectNode(id, { toggleIfBranch: false });
+        selectNode(selBtn.getAttribute('data-tree-select'), { toggleIfBranch: false });
       }
     });
 
-    /* Main Panel Delegated Clicks (Directory Cards, Slider Controls, Section Tabs) */
     els.mainPanel.addEventListener('click', function (e) {
+      const homeFilterBtn = e.target.closest('[data-home-filter]');
+      if (homeFilterBtn) {
+        state.homeGroupFilter = homeFilterBtn.getAttribute('data-home-filter');
+        renderHomeShowcase();
+        return;
+      }
+
       const openNodeBtn = e.target.closest('[data-open-node]');
       if (openNodeBtn) {
-        selectNode(openNodeBtn.getAttribute('data-open-node'), { toggleIfBranch: false });
+        const id = openNodeBtn.getAttribute('data-open-node');
+        if (id) selectNode(id, { toggleIfBranch: false });
         return;
       }
 
@@ -679,7 +932,6 @@
       }
     });
 
-    /* Global Search */
     els.globalSearchInput.addEventListener('input', function () {
       runGlobalSearch(els.globalSearchInput.value);
     });
@@ -700,7 +952,6 @@
       selectNode(id, { toggleIfBranch: false });
     });
 
-    /* Close open dropdowns on outside click */
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.header-search-wrap')) {
         els.globalSearchDropdown.classList.remove('open');
@@ -711,7 +962,6 @@
       }
     });
 
-    /* Keyboard navigation for slider & Esc */
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         els.globalSearchDropdown.classList.remove('open');
@@ -722,52 +972,38 @@
         return;
       }
 
-      const sel = getNode(state.selectedNodeId);
-      if (
-        sel &&
-        sel.isLeaf &&
-        document.activeElement.tagName !== 'INPUT'
-      ) {
-        if (e.key === 'ArrowRight') {
-          state.activeSlideIndex = (state.activeSlideIndex + 1) % 3;
-          renderMainPanel();
-        } else if (e.key === 'ArrowLeft') {
-          state.activeSlideIndex = (state.activeSlideIndex + 2) % 3;
-          renderMainPanel();
+      if (state.viewMode === 'node' && document.activeElement.tagName !== 'INPUT') {
+        const sel = getNode(state.selectedNodeId);
+        if (sel && sel.isLeaf) {
+          if (e.key === 'ArrowRight') {
+            state.activeSlideIndex = (state.activeSlideIndex + 1) % 3;
+            renderMainPanel();
+          } else if (e.key === 'ArrowLeft') {
+            state.activeSlideIndex = (state.activeSlideIndex + 2) % 3;
+            renderMainPanel();
+          }
         }
       }
     });
   }
 
   /* ========================================================================
-     8. Initialization
+     9. Initialization — Opens Directly to 4-Category Home Showcase (No Auto Vehicle)
      ======================================================================== */
-
-  function findDefaultStartupLeaf(treeData) {
-    /* Open a flagship 7-level vehicle (e.g., Volkswagen Golf 1.6 TDI) by default so all 7 levels show immediately */
-    const preferred = treeData.leafList.find(function (leaf) {
-      return (
-        leaf.searchText.includes('volkswagen') &&
-        leaf.searchText.includes('golf') &&
-        leaf.searchText.includes('1.6 tdi')
-      );
-    });
-    return preferred || treeData.leafList[0] || treeData.root;
-  }
 
   async function init() {
     bindEvents();
     try {
       const treeData = await XmlLoader.loadVasitaXmlTree();
       state.treeData = treeData;
+      state.expandedIds.add(treeData.root.id);
 
       const catCount = treeData.root.children.length;
       const totalLeaves = treeData.leafList.length;
       els.catalogSummaryBadge.textContent =
         catCount + ' Kategori · ' + formatNumber(totalLeaves) + ' Versiyon';
 
-      const initialNode = findDefaultStartupLeaf(treeData);
-      selectNode(initialNode.id, { toggleIfBranch: false, scrollToTop: false });
+      goHome(false);
     } catch (err) {
       els.mainPanel.innerHTML =
         '<section class="directory-header"><h1 class="directory-title">XML Yükleme Hatası</h1><p class="directory-desc">' +

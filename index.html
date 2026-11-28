@@ -10,25 +10,20 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Üst Başlık ve Sayfa Ağacı (7 Katmanlı Tree Şeridi) -->
+  <!-- Üst Başlık, Geniş Arama Çubuğu ve Sayfa Ağacı -->
   <header class="site-header">
     <div class="header-top">
       <div class="brand-group">
         <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Vasıta Kategorilerini Aç">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <div class="brand-mark" aria-hidden="true">OK</div>
-        <div class="brand-text">
-          <span class="brand-title">OtoKatalog</span>
-          <span class="brand-subtitle">7 Katmanlı Vasıta Teknik Özellik, Fabrika Verisi ve Kronik Sorun Arşivi</span>
-        </div>
-      </div>
-
-      <div class="header-search-wrap">
-        <svg class="header-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="globalSearchInput" class="header-search-input" placeholder="Kategori, marka, model, motor veya versiyon ara (ör. Golf 1.6 TDI, T10X, Giulia, MT-07)..." autocomplete="off" aria-label="Katalogda ara">
-        <button type="button" id="globalSearchClear" class="header-search-clear" aria-label="Aramayı temizle">×</button>
-        <div id="globalSearchDropdown" class="search-dropdown" role="listbox" aria-label="Arama sonuçları"></div>
+        <button type="button" id="homeBrandBtn" class="brand-home-btn" aria-label="Ana Sayfaya Dön">
+          <span class="brand-mark" aria-hidden="true">OK</span>
+          <span class="brand-text">
+            <span class="brand-title">OtoKatalog</span>
+            <span class="brand-subtitle">7 Katmanlı Vasıta Teknik Özellik, Fabrika Verisi ve Kronik Sorun Arşivi</span>
+          </span>
+        </button>
       </div>
 
       <div class="header-meta">
@@ -36,7 +31,19 @@
       </div>
     </div>
 
-    <!-- Eskiden kategori sekmelerinin bulunduğu alan: Sayfa Ağacı (7 Katmanlı Tree) -->
+    <!-- Sayfa Ağacının Hemen Üstünde Geniş ve Belirgin Otomobil Arama Çubuğu -->
+    <div class="search-banner">
+      <div class="search-banner-inner">
+        <div class="header-search-wrap">
+          <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearchInput" class="header-search-input" placeholder="Otomobil, SUV, motosiklet, marka, model veya motor ara (ör. Golf 1.6 TDI, Corolla Hybrid, T10X, Egea 1.4 Fire)..." autocomplete="off" aria-label="Otomobil ve vasıta ara">
+          <button type="button" id="globalSearchClear" class="header-search-clear" aria-label="Aramayı temizle">×</button>
+          <div id="globalSearchDropdown" class="search-dropdown" role="listbox" aria-label="Arama sonuçları"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sayfa Ağacı (7 Katmanlı Tree Şeridi) -->
     <nav class="page-tree-bar" aria-label="Sayfa Ağacı (7 Katmanlı Hiyerarşi)">
       <div class="page-tree-inner">
         <div class="page-tree-prefix">
@@ -44,7 +51,6 @@
           <span>Sayfa Ağacı</span>
         </div>
         <ol id="pageTreeList" class="page-tree-list"></ol>
-        <div id="pageTreeDepth" class="page-tree-depth mono">Seviye 1 / 7</div>
       </div>
     </nav>
   </header>
@@ -63,7 +69,7 @@
     </aside>
 
     <main id="mainPanel" class="main-panel" tabindex="-1">
-      <!-- Dinamik İçerik: Katman Dizini veya Seviye 7 Araç Teknik Dosyası -->
+      <!-- Dinamik İçerik: Açılış 4 Kategori Özeti, Katman Dizini veya Seviye 7 Araç Teknik Dosyası -->
     </main>
   </div>
 
