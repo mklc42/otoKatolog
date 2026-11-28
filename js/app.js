@@ -369,64 +369,45 @@
   }
 
   /* ========================================================================
-     3. Right Main Panel — Opening Home View (4 Curated Categories x 8 Cars)
+     3. Right Main Panel — Opening Home View (4 Separate Category Boxes)
      ======================================================================== */
 
   function renderHomeShowcase() {
-    const activeFilter = state.homeGroupFilter;
-
     let html =
       '<section class="home-intro">' +
       '<h1 class="home-intro-title">Vasıta Güvenilirlik ve Kronik Sorun Özeti</h1>' +
-      '<p class="home-intro-desc">Yukarıdaki arama çubuğundan veya soldaki 7 katmanlı vasıta kategorilerinden dilediğiniz aracı açabilir, ya da aşağıda kronik risk ve bakım maliyetine göre derlenmiş 4 temel kategorideki 32 aracın teknik dosyasına doğrudan ulaşabilirsiniz.</p>' +
-      '<div class="home-filter-bar" role="tablist" aria-label="Öne Çıkan Listeler">' +
-      '<button type="button" class="home-filter-btn' + (activeFilter === 'all' ? ' active' : '') + '" data-home-filter="all">Tüm Listeler (32 Araç)</button>' +
-      HOME_SHOWCASE_GROUPS
-        .map(function (g) {
-          return (
-            '<button type="button" class="home-filter-btn' + (activeFilter === g.id ? ' active' : '') + '" data-home-filter="' + esc(g.id) + '">' +
-            esc(g.shortTitle) +
-            '</button>'
-          );
-        })
-        .join('') +
-      '</div>' +
+      '<p class="home-intro-desc">Yukarıdaki arama çubuğundan veya soldaki 7 katmanlı vasıta kategorilerinden dilediğiniz aracı açabilir, ya da aşağıdaki 4 ayrı değerlendirme kutucuğundan araçların teknik dosyasına doğrudan ulaşabilirsiniz.</p>' +
       '</section>' +
-      '<div class="showcase-stack">';
+      '<div class="showcase-boxes-grid">';
 
     HOME_SHOWCASE_GROUPS.forEach(function (group) {
-      const hiddenCls = activeFilter !== 'all' && activeFilter !== group.id ? ' hidden' : '';
       html +=
-        '<section class="showcase-group' + hiddenCls + '" id="group-' + esc(group.id) + '">' +
-        '<div class="showcase-group-header ' + group.toneClass + '">' +
+        '<section class="showcase-box ' + group.toneClass + '" id="group-' + esc(group.id) + '">' +
+        '<div class="showcase-box-header">' +
         '<div>' +
-        '<h2 class="showcase-group-title">' + esc(group.title) + '</h2>' +
-        '<p class="showcase-group-desc">' + esc(group.description) + '</p>' +
+        '<h2 class="showcase-box-title">' + esc(group.title) + '</h2>' +
+        '<p class="showcase-box-desc">' + esc(group.description) + '</p>' +
         '</div>' +
-        '<span class="tag ' + group.badgeClass + '">' + esc(group.badgeText) + ' · 8 Araç</span>' +
+        '<span class="tag ' + group.badgeClass + '">8 Araç</span>' +
         '</div>' +
-        '<div class="showcase-grid">';
+        '<div class="showcase-box-list">';
 
       group.items.forEach(function (item, idx) {
         const leaf = resolveShowcaseNode(item);
         const nodeId = leaf ? leaf.id : '';
-        const rankStr = '#' + (idx < 9 ? '0' + (idx + 1) : (idx + 1));
+        const rankStr = (idx < 9 ? '0' + (idx + 1) : String(idx + 1));
 
         html +=
-          '<button type="button" class="showcase-card" data-open-node="' + esc(nodeId) + '">' +
-          '<div class="showcase-card-head">' +
+          '<button type="button" class="showcase-row" data-open-node="' + esc(nodeId) + '">' +
+          '<div class="showcase-row-top">' +
+          '<span class="showcase-row-left">' +
           '<span class="showcase-rank">' + rankStr + '</span>' +
+          '<span class="showcase-row-title">' + esc(item.brand + ' ' + item.model) + '</span>' +
+          '<span class="showcase-row-engine">' + esc(item.engine) + '</span>' +
+          '</span>' +
           '<span class="tag">' + esc(item.tag) + '</span>' +
           '</div>' +
-          '<div>' +
-          '<h3 class="showcase-card-title">' + esc(item.brand + ' ' + item.model) + '</h3>' +
-          '<div class="showcase-card-engine">' + esc(item.engine) + '</div>' +
-          '</div>' +
-          '<p class="showcase-card-reason">' + esc(item.reason) + '</p>' +
-          '<div class="showcase-card-foot">' +
-          '<span>Teknik Dosyayı İncele</span>' +
-          '<span aria-hidden="true">→</span>' +
-          '</div>' +
+          '<p class="showcase-row-reason">' + esc(item.reason) + '</p>' +
           '</button>';
       });
 
