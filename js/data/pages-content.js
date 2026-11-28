@@ -387,6 +387,18 @@
       emission: 'Orta / Yüksek (NOx)'
     },
     {
+      name: 'AdBlue (DEF — Dizel Egzoz Sıvısı)',
+      code: 'SCR · %32.5 Üre + %67.5 Saf Su',
+      badgeClass: 'tag-accent',
+      summary: 'Bir yakıt değil, Euro 6 dizel araçlarda SCR (Seçici Katalitik İndirgeme) sisteminde kullanılan ISO 22241 standartlı yardımcı egzoz sıvısıdır. Yakıt deposuna kesinlikle konmaz; kendi mavi kapaklı ayrı deposundan egzoz hattına püskürtülerek zararlı azot oksit (NOx) gazlarını zararsız azot ve su buharına dönüştürür.',
+      pros: 'Dizel araçların Euro 6 emisyon standartlarını karşılamasını sağlar, NOx salınımını %80-90 oranında düşürür ve 1.000 km’de ortalama 1 - 1.5 litre gibi düşük bir tüketimle uzun süre gider.',
+      cons: '-11°C altında donabilir, uzun süre beklediğinde veya kalitesiz ürün kullanıldığında enjektör/pompada kristalleşme ve "çalıştırma engeli" geri sayım arızası oluşturabilir; yakıt deposuna yanlışlıkla doldurulması çok ağır enjeksiyon hasarına yol açar.',
+      idealFor: 'SCR sistemli Euro 6 binek dizel otomobiller, SUV/pickup’lar ve modern ağır/hafif ticari dizel araçlar.',
+      efficiency: '1.0 - 1.5 L / 1.000 km',
+      maintenance: 'Depo / Enjektör & NOx Sensörü Takibi',
+      emission: 'NOx Azaltıcı (SCR)'
+    },
+    {
       name: 'LPG (Otogaz)',
       code: 'Çift Yakıt · Benzin + LPG',
       badgeClass: 'tag-low',
