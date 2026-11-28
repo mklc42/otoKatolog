@@ -114,11 +114,9 @@
       ? Math.round(hpNum) + ' BG'
       : kwMatch
         ? kwMatch[1] + ' kW'
-        : cat === 'Deniz Araçları'
-          ? 'Deniz Motoru'
-          : cat === 'Karavan'
-            ? 'Çekme / Motokaravan'
-            : 'Standart Güç';
+        : cat === 'Karavan'
+          ? 'Çekme / Motokaravan'
+          : 'Standart Güç';
 
     /* Fuel / Powertrain detection */
     let fuel = 'Benzin';
@@ -160,10 +158,6 @@
       drivetrain = 'Arkadan İtiş (RWD)';
     } else if (cat === 'Motosiklet') {
       drivetrain = 'Arka Tekerlek (Zincir / Şaft / Kayış)';
-    } else if (cat === 'Deniz Araçları') {
-      drivetrain = 'Pervane / Şaft / Z-Drive';
-    } else if (cat === 'Hava Araçları') {
-      drivetrain = 'Pervaneli / Türbin İtki';
     }
 
     /* Displacement string */
@@ -184,7 +178,7 @@
     const torqueSummary = torqueNum ? torqueNum + ' Nm' : 'Fabrika Standart';
 
     let zeroToHundred = '—';
-    if (hpNum && !['Deniz Araçları', 'Karavan', 'Hava Araçları', 'Ticari Araçlar'].includes(cat)) {
+    if (hpNum && !['Karavan', 'Ticari Araçlar'].includes(cat)) {
       const est = Math.max(3.6, Math.min(16.5, Number((18.5 - hpNum * 0.052).toFixed(1))));
       zeroToHundred = est.toFixed(1) + ' sn';
     }
@@ -195,10 +189,6 @@
       consumptionSummary = range;
     } else if (cat === 'Motosiklet' || cat === 'ATV' || cat === 'UTV') {
       consumptionSummary = hpNum && hpNum > 60 ? '4.8 L/100 km' : '2.9 L/100 km';
-    } else if (cat === 'Deniz Araçları') {
-      consumptionSummary = 'Seyir Hızına Bağlı (L/saat)';
-    } else if (cat === 'Hava Araçları') {
-      consumptionSummary = 'Uçuş Saati Bazlı (Avgas / Jet-A1)';
     } else if (cat === 'Karavan') {
       consumptionSummary = '9.2 L/100 km (Motokaravan)';
     } else if (fuel === 'Dizel') {
@@ -350,30 +340,6 @@
           solution: 'Fabrika bakım kilometresinde subap boşluğu (shim) kontrolü ve amortisör yağı değişimi ihmal edilmemelidir.'
         }
       );
-    } else if (cat === 'Deniz Araçları') {
-      issues.push(
-        {
-          title: 'Deniz Suyu Soğutma Impeller ve Eşanjör Kireçlenmesi',
-          severity: 'high',
-          kmRange: 'Her Sezon / 100 - 200 Motor Saati',
-          symptoms: 'Yüksek devirde motor hararet artışı ve egzozdan gelen soğutma suyu debisinin düşmesi.',
-          solution: 'Her sezon öncesi kauçuk impeller yenilenmeli, deniz suyu filtresi temiz tutulmalıdır.'
-        },
-        {
-          title: 'Gövde Ozmoz / Jelkot Çatlakları ve Tutya (Anot) Erimesi',
-          severity: 'medium',
-          kmRange: 'Yıllık Kara Bakımı',
-          symptoms: 'Su altı gövdesinde kabarcıklanma, şaft ve pervane aksamında galvanik korozyon.',
-          solution: 'Yıllık zehirli boya (antifouling) uygulaması sırasında tüm çinko/alüminyum tutyalar eksiksiz yenilenmelidir.'
-        },
-        {
-          title: 'Yakıt Tankında Su/Bakteri Oluşumu ve Elektrik Nem Korozyonu',
-          severity: 'medium',
-          kmRange: 'Kışlama Sonrası',
-          symptoms: 'Seyir sırasında motor devrinin düşmesi, yakıt su ayırıcı uyarısı.',
-          solution: 'Racor tipi su ayırıcı filtre kullanılmalı ve kışlamada depo dolu + katkılı bırakılmalıdır.'
-        }
-      );
     } else if (cat === 'Klasik Araçlar') {
       issues.push(
         {
@@ -415,23 +381,6 @@
           solution: 'LiFePO4 yaşam aküsü geçişi ve gaz dedektörü/hortumlarının 5 yılda bir yenilenmesi önerilir.'
         }
       );
-    } else if (cat === 'Hava Araçları') {
-      issues.push(
-        {
-          title: 'TBO (Time Between Overhaul) ve Periyodik 100 Saatlik Kontroller',
-          severity: 'high',
-          kmRange: '100 Saatlik / Yıllık Bakım',
-          symptoms: 'Silindir kompresyon düşüşü, manyeto zamanlama sapması veya aviyonik kalibrasyon gereksinimi.',
-          solution: 'SHGM/EASA onaylı bakım kuruluşunda kayıtlı logbook takibi ve AD (Airworthiness Directive) uyumu zorunludur.'
-        },
-        {
-          title: 'İniş Takımı Hidroliği ve Gövde Korozyon Denetimi',
-          severity: 'medium',
-          kmRange: 'Yıllık Denetim',
-          symptoms: 'Hidrolik sızıntı, nemli hangar koşullarında alüminyum gövde yüzey oksidasyonu.',
-          solution: 'Düzenli korozyon koruma uygulaması ve boroskopik motor incelemesi yapılmalıdır.'
-        }
-      );
     } else {
       /* Standard ICE / Diesel / Hybrid Automotive, SUV, Commercial */
       if (attrs.fuel === 'Dizel') {
@@ -468,16 +417,6 @@
             solution: 'Her bakımda su pompası ve plastik soğutma flanşları sızıntı açısından kontrol edilmelidir.'
           }
         );
-      }
-
-      if (cat === 'Hasarlı Araçlar') {
-        issues.unshift({
-          title: 'Şasi Doğrultma, Airbag/Kemer Direnci ve Elektronik Tesisat Riski',
-          severity: 'high',
-          kmRange: 'Onarım Öncesi ve Sonrası',
-          symptoms: 'Hava yastığı beyni hatası, yürüyen aksamda geometri bozukluğu ve sensör kalibrasyon uyumsuzluğu.',
-          solution: 'Lazer şasi ölçümü, orijinal güvenlik ekipmanı kullanımı ve ekspertiz raporu olmadan alım yapılmamalıdır.'
-        });
       }
     }
 
@@ -531,25 +470,6 @@
       ];
     }
 
-    if (cat === 'Deniz Araçları') {
-      return [
-        {
-          title: 'Marina Bağlama, Kışlama ve Yıllık Zehirli Boya Maliyeti',
-          category: 'Maliyet',
-          frequency: 84,
-          description: 'Tekne boyuna bağlı olarak yıllık marina bağlama ve karaya çekme giderleri toplam bütçenin ana kalemidir.',
-          advice: 'Alım öncesi sezonluk bakım ve bağlama sözleşmesi maliyetleri planlanmalıdır.'
-        },
-        {
-          title: 'Deniz Elektroniği ve Tatlı Su/Atık Su Pompa Bakımları',
-          category: 'Elektronik',
-          frequency: 57,
-          description: 'Tuzlu nemli ortamda hidrofor, sintine pompası ve seyir cihazı soketleri düzenli kontrol ister.',
-          advice: 'Elektrik panosu ve soketlerde deniz tipi koruyucu kontak spreyi kullanılmalıdır.'
-        }
-      ];
-    }
-
     return [
       {
         title: 'Yüksek Hızda Yol ve Rüzgar Sesi Yalıtımı',
@@ -583,8 +503,6 @@
     if (low.includes('minivan') || low.includes('panelvan') || low.includes('ticari') || low.includes('karavan')) return 'van';
     if (low.includes('klasik')) return 'classic';
     if (low.includes('motosiklet') || low.includes('atv') || low.includes('utv')) return 'moto';
-    if (low.includes('deniz')) return 'marine';
-    if (low.includes('hava')) return 'air';
     return 'sedan';
   }
 
@@ -604,28 +522,6 @@
           '<path d="M138 78 L194 78 L236 58 L272 44 L292 52" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
           '<rect x="176" y="86" width="54" height="32" rx="4" stroke="currentColor" stroke-width="1.6"/>' +
           '<line x1="256" y1="42" x2="274" y2="42" stroke="currentColor" stroke-width="2.2"/>' +
-          '</svg>'
-        );
-      }
-      if (type === 'marine') {
-        return (
-          '<svg class="slider-schematic-svg" viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-          '<line x1="28" y1="142" x2="392" y2="142" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>' +
-          '<path d="M56 106 L364 106 L332 138 L80 138 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
-          '<path d="M108 106 L132 74 L268 74 L298 106" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path d="M148 74 L164 52 L240 52 L254 74" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
-          '<line x1="142" y1="90" x2="262" y2="90" stroke="currentColor" stroke-width="1.4"/>' +
-          '</svg>'
-        );
-      }
-      if (type === 'air') {
-        return (
-          '<svg class="slider-schematic-svg" viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-          '<line x1="36" y1="146" x2="384" y2="146" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/>' +
-          '<path d="M68 96 L316 86 L354 96 L316 108 L112 108 L78 102 Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
-          '<path d="M74 96 L56 54 L88 54 L106 94" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
-          '<path d="M188 94 L236 44 L256 44 L224 92" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
-          '<path d="M188 106 L236 138 L252 138 L220 108" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
           '</svg>'
         );
       }
@@ -786,7 +682,7 @@
           ['Sınıf Yapısı', attrs.cat + ' Standart Ölçüleri']
         ],
         sasiFren: [
-          ['Ön / Arka Fren', attrs.cat === 'Deniz Araçları' || attrs.cat === 'Hava Araçları' ? 'Sınıf Standardı' : 'ABS Destekli Disk Sistem'],
+          ['Ön / Arka Fren', 'ABS Destekli Disk Sistem'],
           ['Süspansiyon / Gövde', attrs.cat === 'Arazi, SUV & Pickup' ? 'Yüksek Şasi / Güçlendirilmiş Süspansiyon' : 'Fabrika Standart Şasi'],
           ['Güvenlik & Kontrol', 'Elektronik Denge ve Aktarma Yönetimi']
         ]
