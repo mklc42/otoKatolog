@@ -410,7 +410,7 @@
   }
 
   /* ========================================================================
-     1. Top Page Tree Bar (Sayfa Ağacı)
+     1. Top Site Tree Bar (Site Ağacı)
      ======================================================================== */
 
   function renderPageTree() {
@@ -421,7 +421,6 @@
       '<li class="page-tree-node">' +
       '<div class="page-tree-chip-group' + (isHome ? ' current' : '') + '">' +
       '<a class="page-tree-btn" href="index.html" style="text-decoration:none;">' +
-      '<span class="page-tree-lvl">ANA</span>' +
       '<span>Ana Sayfa</span>' +
       '</a>' +
       '</div>' +
@@ -435,7 +434,6 @@
         '<li class="page-tree-node">' +
         '<div class="page-tree-chip-group">' +
         '<button type="button" class="page-tree-btn" data-tree-select="' + esc(root.id) + '">' +
-        '<span class="page-tree-lvl">S1</span>' +
         '<span>' + esc(root.name) + '</span>' +
         '</button>' +
         '<button type="button" class="page-tree-sibling-btn" data-tree-dd="2" aria-label="Kategori seç" aria-expanded="' + (isDdOpen ? 'true' : 'false') + '">▾</button>' +
@@ -468,7 +466,6 @@
         '<li class="page-tree-node">' +
         '<div class="page-tree-chip-group current">' +
         '<a class="page-tree-btn" href="' + esc(meta.file) + '" style="text-decoration:none;">' +
-        '<span class="page-tree-lvl">' + esc(meta.group) + '</span>' +
         '<span>' + esc(meta.title) + '</span>' +
         '</a>' +
         '<button type="button" class="page-tree-sibling-btn" data-tree-dd="99" aria-label="Sayfa değiştir" aria-expanded="' + (isDdOpen ? 'true' : 'false') + '">▾</button>' +
@@ -480,7 +477,6 @@
             return (
               '<a class="page-tree-dd-item' + (pk === state.viewMode ? ' active' : '') + '" href="' + esc(pm.file) + '" style="text-decoration:none;">' +
               '<span>' + esc(pm.title) + '</span>' +
-              '<span class="page-tree-dd-count">' + esc(pm.group) + '</span>' +
               '</a>'
             );
           })
@@ -511,7 +507,6 @@
         '<li class="page-tree-node">' +
         '<div class="page-tree-chip-group' + (isLast ? ' current' : '') + '">' +
         '<button type="button" class="page-tree-btn" data-tree-select="' + esc(node.id) + '" title="' + esc(node.levelLabel + ': ' + node.name) + '">' +
-        '<span class="page-tree-lvl">S' + node.level + '</span>' +
         '<span>' + esc(node.name) + '</span>' +
         '</button>';
 

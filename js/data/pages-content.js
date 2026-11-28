@@ -515,7 +515,7 @@
     {
       category: 'Katalog & Veriler',
       q: 'OtoKatalog’daki 7 katmanlı vasıta listesi nasıl çalışıyor?',
-      a: 'Sol paneldeki kategori ağacı ve üstteki Sayfa Ağacı, doğrudan 7 katmanlı vasıta verisinden (Ana Kategori → Kategori → Marka/Grup → Model/Seri → Motor/Alt Seri → Donanım/Paket → Versiyon) beslenir. Herhangi bir katmanı tıklayarak alt kırılımları görebilir, 7. katmandaki versiyonu seçtiğinizde o aracın tam teknik dosyasını açabilirsiniz.'
+      a: 'Sol paneldeki kategori ağacı ve üstteki Site Ağacı, doğrudan 7 katmanlı vasıta verisinden (Ana Kategori → Kategori → Marka/Grup → Model/Seri → Motor/Alt Seri → Donanım/Paket → Versiyon) beslenir. Herhangi bir katmanı tıklayarak alt kırılımları görebilir, 7. katmandaki versiyonu seçtiğinizde o aracın tam teknik dosyasını açabilirsiniz.'
     },
     {
       category: 'Katalog & Veriler',

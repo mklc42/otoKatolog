@@ -483,21 +483,6 @@ button {
   font-weight: 600;
 }
 
-.page-tree-lvl {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  padding: 1px 4px;
-  border-radius: 2px;
-  background-color: var(--bg-subtle);
-  color: var(--ink-muted);
-}
-
-.page-tree-chip-group.current .page-tree-lvl {
-  background-color: var(--accent-primary);
-  color: #ffffff;
-}
-
 .page-tree-sibling-btn {
   display: inline-flex;
   align-items: center;
