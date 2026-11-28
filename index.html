@@ -3,261 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OtoKatalog — Vasıta Teknik Veri, Fabrika Verileri ve Kronik Sorun Rehberi</title>
+  <title>OtoKatalog — 7 Katmanlı Vasıta Teknik Veri ve Kronik Sorun Rehberi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Üst Başlık ve Vasıta Ana Kategori Şeridi -->
+  <!-- Üst Başlık ve Sayfa Ağacı (7 Katmanlı Tree Şeridi) -->
   <header class="site-header">
     <div class="header-top">
       <div class="brand-group">
-        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Marka ve Model Listesini Aç">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Vasıta Kategorilerini Aç">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <div class="brand-mark" aria-hidden="true">OK</div>
         <div class="brand-text">
           <span class="brand-title">OtoKatalog</span>
-          <span class="brand-subtitle">Vasıta Teknik Özellik, Fabrika Verisi ve Kronik Sorun Arşivi</span>
+          <span class="brand-subtitle">7 Katmanlı Vasıta Teknik Özellik, Fabrika Verisi ve Kronik Sorun Arşivi</span>
         </div>
       </div>
 
       <div class="header-search-wrap">
         <svg class="header-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="globalSearchInput" class="header-search-input" placeholder="Marka, model, motor kodu veya kronik sorun ara (ör. DSG, PureTech, T10X)..." autocomplete="off" aria-label="Katalogda ara">
+        <input type="search" id="globalSearchInput" class="header-search-input" placeholder="Kategori, marka, model, motor veya versiyon ara (ör. Golf 1.6 TDI, T10X, Giulia, MT-07)..." autocomplete="off" aria-label="Katalogda ara">
         <button type="button" id="globalSearchClear" class="header-search-clear" aria-label="Aramayı temizle">×</button>
         <div id="globalSearchDropdown" class="search-dropdown" role="listbox" aria-label="Arama sonuçları"></div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" id="openAddVehicleBtn" class="btn btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span class="btn-label">Yeni Araç Ekle</span>
-        </button>
+      <div class="header-meta">
+        <span id="catalogSummaryBadge" class="header-stat-badge mono">Yükleniyor...</span>
       </div>
     </div>
 
-    <nav class="category-bar" aria-label="Vasıta Ana Kategorileri">
-      <div id="categoryTabs" class="category-bar-inner"></div>
+    <!-- Eskiden kategori sekmelerinin bulunduğu alan: Sayfa Ağacı (7 Katmanlı Tree) -->
+    <nav class="page-tree-bar" aria-label="Sayfa Ağacı (7 Katmanlı Hiyerarşi)">
+      <div class="page-tree-inner">
+        <div class="page-tree-prefix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15h4"/><path d="M7 9h8"/><path d="M11 15v-3h6"/></svg>
+          <span>Sayfa Ağacı</span>
+        </div>
+        <ol id="pageTreeList" class="page-tree-list"></ol>
+        <div id="pageTreeDepth" class="page-tree-depth mono">Seviye 1 / 7</div>
+      </div>
     </nav>
   </header>
 
-  <!-- Ana Çalışma Alanı: Sol Marka/Model Ağacı + Sağ Araç Teknik Dosyası -->
+  <!-- Ana Çalışma Alanı: Sol 7 Katmanlı Vasıta Kategorileri + Sağ İçerik Paneli -->
   <div class="workspace">
-    <aside id="sidebar" class="sidebar" aria-label="Marka ve Model Ağacı">
+    <aside id="sidebar" class="sidebar" aria-label="Vasıta Kategorileri ve 7 Katmanlı Dizin">
       <div class="sidebar-header">
         <div class="sidebar-title-row">
-          <h2 id="sidebarCategoryTitle" class="sidebar-heading">Markalar</h2>
-          <button type="button" id="showCategoryOverviewBtn" class="sidebar-overview-link">Tümünü Listele</button>
+          <h2 class="sidebar-heading">Vasıta Kategorileri</h2>
+          <button type="button" id="collapseAllBtn" class="sidebar-action-link">Tümünü Daralt</button>
         </div>
-        <input type="text" id="sidebarFilterInput" class="sidebar-filter-input" placeholder="Bu kategoride marka veya model filtrele...">
+        <input type="text" id="sidebarFilterInput" class="sidebar-filter-input" placeholder="Kategori, marka veya model filtrele...">
       </div>
-      <div id="brandTree" class="tree-scroll"></div>
+      <div id="categoryTree" class="tree-scroll" role="tree" aria-label="7 Katmanlı Vasıta Ağacı"></div>
     </aside>
 
     <main id="mainPanel" class="main-panel" tabindex="-1">
-      <!-- Dinamik İçerik: Kategori Dizini veya Seçili Araç Teknik Dosyası -->
+      <!-- Dinamik İçerik: Katman Dizini veya Seviye 7 Araç Teknik Dosyası -->
     </main>
   </div>
 
-  <!-- Gizli Dosya Yükleme Inputu (Slider için) -->
-  <input type="file" id="sliderFileInput" accept="image/*" multiple class="sr-only">
-
-  <!-- Modal 1: Yeni Araç / Alt Grup Ekle -->
-  <div id="addVehicleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addVehicleModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="addVehicleModalTitle" class="modal-title">Kataloğa Yeni Araç / Alt Grup Ekle</h3>
-        <button type="button" class="modal-close" data-close-modal="addVehicleModal" aria-label="Kapat">×</button>
-      </div>
-      <form id="addVehicleForm">
-        <div class="modal-body">
-          <div class="form-grid">
-            <div class="form-field">
-              <label class="form-label" for="vCategory">Vasıta Ana Kategorisi</label>
-              <select id="vCategory" class="form-select" required>
-                <option value="otomobil">Otomobil</option>
-                <option value="suv-pickup">Arazi, SUV &amp; Pickup</option>
-                <option value="elektrikli">Elektrikli Araçlar</option>
-                <option value="minivan-panelvan">Minivan &amp; Panelvan</option>
-                <option value="klasik">Klasik Araçlar</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vBrand">Marka</label>
-              <input id="vBrand" class="form-input" type="text" placeholder="Örn. Skoda, Volvo, Opel" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vModel">Model</label>
-              <input id="vModel" class="form-input" type="text" placeholder="Örn. Octavia, XC60, Corsa" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vSubgroup">Alt Grup / Versiyon</label>
-              <input id="vSubgroup" class="form-input" type="text" placeholder="Örn. Octavia A8 1.5 e-TEC DSG" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vYears">Üretim Yılları</label>
-              <input id="vYears" class="form-input" type="text" placeholder="Örn. 2021 - 2025" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vFuel">Yakıt / Güç Tipi</label>
-              <input id="vFuel" class="form-input" type="text" placeholder="Örn. Benzin, Dizel, Tam Elektrikli" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vPower">Maksimum Güç</label>
-              <input id="vPower" class="form-input" type="text" placeholder="Örn. 150 BG" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vTorque">Maksimum Tork</label>
-              <input id="vTorque" class="form-input" type="text" placeholder="Örn. 250 Nm" required>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vZeroHundred">0 - 100 km/s</label>
-              <input id="vZeroHundred" class="form-input" type="text" placeholder="Örn. 8.5 sn">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vConsumption">Karma Tüketim / Menzil</label>
-              <input id="vConsumption" class="form-input" type="text" placeholder="Örn. 5.3 L/100 km veya 480 km WLTP">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vGearbox">Şanzıman</label>
-              <input id="vGearbox" class="form-input" type="text" placeholder="Örn. 7 İleri DSG">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="vRisk">Genel Kronik Risk Seviyesi</label>
-              <select id="vRisk" class="form-select">
-                <option value="low">Düşük Risk</option>
-                <option value="medium" selected>Orta Risk</option>
-                <option value="high">Yüksek Risk</option>
-              </select>
-            </div>
-            <div class="form-field full">
-              <label class="form-label" for="vSummary">Kısa Özet Değerlendirme</label>
-              <textarea id="vSummary" class="form-textarea" placeholder="Aracın genel karakteri, öne çıkan artıları ve dikkat edilmesi gereken noktaları..."></textarea>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-close-modal="addVehicleModal">Vazgeç</button>
-          <button type="submit" class="btn btn-primary">Kataloğa Kaydet</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 2: URL ile Görsel Ekle -->
-  <div id="addImageUrlModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addImageUrlModalTitle">
-    <div class="modal-box" style="max-width: 480px;">
-      <div class="modal-header">
-        <h3 id="addImageUrlModalTitle" class="modal-title">Bağlantı (URL) ile Görsel Ekle</h3>
-        <button type="button" class="modal-close" data-close-modal="addImageUrlModal" aria-label="Kapat">×</button>
-      </div>
-      <form id="addImageUrlForm">
-        <div class="modal-body">
-          <div class="form-field">
-            <label class="form-label" for="imgUrlInput">Görsel Adresi (URL)</label>
-            <input id="imgUrlInput" class="form-input" type="url" placeholder="https://ornek.com/arac-gorseli.jpg" required>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="imgCaptionInput">Görsel Açıklaması (Opsiyonel)</label>
-            <input id="imgCaptionInput" class="form-input" type="text" placeholder="Örn. Ön çapraz görünüm, iç kokpit, motor bölmesi">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-close-modal="addImageUrlModal">İptal</button>
-          <button type="submit" class="btn btn-primary">Slider’a Ekle</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 3: Kronik Sorun veya Kullanıcı Sorunu Ekle -->
-  <div id="addIssueModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addIssueModalTitle">
-    <div class="modal-box" style="max-width: 520px;">
-      <div class="modal-header">
-        <h3 id="addIssueModalTitle" class="modal-title">Yeni Kayıt Ekle</h3>
-        <button type="button" class="modal-close" data-close-modal="addIssueModal" aria-label="Kapat">×</button>
-      </div>
-      <form id="addIssueForm">
-        <input type="hidden" id="issueTypeInput" value="chronic">
-        <div class="modal-body">
-          <div class="form-field">
-            <label class="form-label" for="issueTitleInput">Sorun Başlığı</label>
-            <input id="issueTitleInput" class="form-input" type="text" placeholder="Örn. Enjektör pulu kaçırması" required>
-          </div>
-          <div id="chronicOnlyFields" class="form-grid">
-            <div class="form-field">
-              <label class="form-label" for="issueSeverityInput">Risk Seviyesi</label>
-              <select id="issueSeverityInput" class="form-select">
-                <option value="high">Yüksek Risk</option>
-                <option value="medium" selected>Orta Risk</option>
-                <option value="low">Düşük Risk</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="issueKmInput">Tipik Kilometre / Dönem</label>
-              <input id="issueKmInput" class="form-input" type="text" placeholder="Örn. 90.000 - 140.000 km">
-            </div>
-          </div>
-          <div id="userIssueOnlyFields" class="form-grid" style="display: none;">
-            <div class="form-field">
-              <label class="form-label" for="issueCategoryInput">Konu Alanı</label>
-              <select id="issueCategoryInput" class="form-select">
-                <option value="Konfor">Konfor</option>
-                <option value="Yalıtım">Yalıtım</option>
-                <option value="Elektronik">Elektronik</option>
-                <option value="Maliyet">Maliyet</option>
-                <option value="Kullanım">Kullanım</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="issueFreqInput">Karşılaşma Yaygınlığı (%)</label>
-              <input id="issueFreqInput" class="form-input" type="number" min="10" max="100" value="60">
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="form-label" id="issueDescLabel" for="issueDescInput">Belirtiler / Detay</label>
-            <textarea id="issueDescInput" class="form-textarea" required placeholder="Sorunun nasıl ortaya çıktığını ve belirtilerini yazın..."></textarea>
-          </div>
-          <div class="form-field">
-            <label class="form-label" id="issueSolLabel" for="issueSolInput">Çözüm / Önlem Önerisi</label>
-            <textarea id="issueSolInput" class="form-textarea" required placeholder="Önerilen bakım, parça değişimi veya kullanım tavsiyesi..."></textarea>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn" data-close-modal="addIssueModal">Vazgeç</button>
-          <button type="submit" class="btn btn-primary">Kaydet</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 4: Tam Ekran Görsel Önizleme (Lightbox) -->
-  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Görsel Önizleme">
-    <div class="lightbox-box">
-      <div class="modal-header">
-        <h3 id="lightboxTitle" class="modal-title">Araç Görseli</h3>
-        <button type="button" class="modal-close" data-close-modal="lightboxModal" aria-label="Kapat">×</button>
-      </div>
-      <div class="lightbox-stage">
-        <img id="lightboxImg" src="" alt="">
-      </div>
-    </div>
-  </div>
-
-  <!-- Bildirim (Toast) -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Veri Dosyaları ve Uygulama Betikleri -->
-  <script src="js/storage.js"></script>
+  <!-- Veri Dosyaları, XML Yükleyici ve Uygulama Betikleri -->
   <script src="js/data/otomobil.js"></script>
   <script src="js/data/suv-pickup.js"></script>
   <script src="js/data/elektrikli.js"></script>
   <script src="js/data/minivan-panelvan.js"></script>
   <script src="js/data/klasik.js"></script>
   <script src="js/data/index.js"></script>
+  <script src="js/data/vasita-xml-bundle.js"></script>
+  <script src="js/data/xml-loader.js"></script>
+  <script src="js/data/dossier-resolver.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
