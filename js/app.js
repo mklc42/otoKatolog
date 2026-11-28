@@ -1576,6 +1576,44 @@
   let sidebarBackdrop = null;
 
   function ensureMobileDrawerControls() {
+    /* Add clear "Kategoriler" label to mobile sidebar button */
+    if (els.mobileMenuBtn && !els.mobileMenuBtn.querySelector('.mobile-menu-label')) {
+      const lbl = document.createElement('span');
+      lbl.className = 'mobile-menu-label';
+      lbl.textContent = 'Kategoriler';
+      els.mobileMenuBtn.appendChild(lbl);
+    }
+
+    /* Inject clear collapsible Mobile Menu trigger bar into .primary-nav-bar */
+    const navBar = document.querySelector('.primary-nav-bar');
+    if (navBar && !navBar.querySelector('.mobile-nav-trigger')) {
+      const activeLink = navBar.querySelector('.main-nav-link.active') || navBar.querySelector('.main-nav-link');
+      const activeSvg = activeLink && activeLink.querySelector('svg') ? activeLink.querySelector('svg').outerHTML : '';
+      const activeText = activeLink ? activeLink.textContent.trim() : 'Ana Sayfa';
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'mobile-nav-trigger';
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-label', 'Sayfa Menüsünü Aç veya Kapat');
+      trigger.innerHTML =
+        '<span class="mobile-nav-trigger-left">' +
+        activeSvg +
+        '<span>' + esc(activeText) + '</span>' +
+        '</span>' +
+        '<span class="mobile-nav-trigger-right">' +
+        '<span>Menü</span>' +
+        '<span class="mobile-nav-caret" aria-hidden="true">▾</span>' +
+        '</span>';
+
+      trigger.addEventListener('click', function () {
+        const isOpen = navBar.classList.toggle('mobile-nav-open');
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      navBar.insertBefore(trigger, navBar.firstChild);
+    }
+
     if (!sidebarBackdrop) {
       sidebarBackdrop = document.createElement('div');
       sidebarBackdrop.className = 'sidebar-backdrop';
@@ -1827,6 +1865,12 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         closeMobileSidebar();
+        const navBar = document.querySelector('.primary-nav-bar');
+        if (navBar) {
+          navBar.classList.remove('mobile-nav-open');
+          const tr = navBar.querySelector('.mobile-nav-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        }
         els.globalSearchDropdown.classList.remove('open');
         if (state.openTreeDropdownLevel !== null) {
           state.openTreeDropdownLevel = null;
