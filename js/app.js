@@ -1,14 +1,12 @@
 /* ==========================================================================
-   OTOKATALOG — Unified Multi-Page + 7-Level XML Catalog Controller
-   Pages preserving full shell (Header, Nav, Centered Search, Page Tree,
-   7-Level Left Sidebar & Footer):
-   - home (#anasayfa)
-   - packages (#paketler) — A-Z Trim & Special Packages
-   - guides (#bilinmesi-gerekenler) — Driver Knowledge Hub
-   - fuels (#yakit-turleri) — Complete Vehicle Fuel Types
-   - faq (#sss) — Sıkça Sorulan Sorular
-   - contact (#iletisim) — İletişim & Veri Bildirimi
-   - node — 7-Level XML Category / Brand / Model / Engine / Trim / Version
+   OTOKATALOG — Multi-Page + 7-Level XML Catalog Controller
+   Standalone HTML Pages Sharing Full Website Shell:
+   - index.html (home + 7-level catalog & vehicle dossiers)
+   - donanim-paketleri.html (Brand-Grouped A-Z Trim Packages)
+   - bilinmesi-gerekenler.html (Driver Knowledge Hub)
+   - yakit-turleri.html (Complete Vehicle Fuel Types)
+   - sss.html (Sıkça Sorulan Sorular)
+   - iletisim.html (İletişim & Veri Bildirimi)
    ========================================================================== */
 (function () {
   'use strict';
@@ -18,13 +16,87 @@
   const PagesContent = window.OtoKatalog.PagesContent;
 
   const PAGE_META = {
-    home: { hash: '#anasayfa', title: 'Öne Çıkan 4 Liste', group: 'ANA' },
-    packages: { hash: '#paketler', title: 'Donanım Paketleri (A–Z)', group: 'REHBER' },
-    guides: { hash: '#bilinmesi-gerekenler', title: 'Bilinmesi Gerekenler', group: 'REHBER' },
-    fuels: { hash: '#yakit-turleri', title: 'Vasıta Yakıt Türleri', group: 'REHBER' },
-    faq: { hash: '#sss', title: 'Sıkça Sorulan Sorular', group: 'BİLGİ' },
-    contact: { hash: '#iletisim', title: 'İletişim', group: 'BİLGİ' }
+    home: { file: 'index.html', title: 'Ana Sayfa', group: 'ANA' },
+    packages: { file: 'donanim-paketleri.html', title: 'Donanım Paketleri (A–Z)', group: 'REHBER' },
+    guides: { file: 'bilinmesi-gerekenler.html', title: 'Bilinmesi Gerekenler', group: 'REHBER' },
+    fuels: { file: 'yakit-turleri.html', title: 'Vasıta Yakıt Türleri', group: 'REHBER' },
+    faq: { file: 'sss.html', title: 'Sıkça Sorulan Sorular', group: 'BİLGİ' },
+    contact: { file: 'iletisim.html', title: 'İletişim', group: 'BİLGİ' }
   };
+
+  /* 10 Crisp Flat Monochrome SVG Category Icons for Left Sidebar (16x16) */
+  const CATEGORY_ICONS = {
+    otomobil:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 14l2-5.5A2 2 0 0 1 6.9 7h10.2a2 2 0 0 1 1.9 1.5L21 14v4h-2v-1.5H5V18H3v-4z"/>' +
+      '<circle cx="7" cy="15.5" r="1.5"/><circle cx="17" cy="15.5" r="1.5"/>' +
+      '</svg>',
+    suv:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2.5 14.5l1.5-6A1.8 1.8 0 0 1 5.8 7h9.8l3.4 3.5H21a1 1 0 0 1 1 1v3.5h-2.2M2.5 14.5h2M9.5 15h5"/>' +
+      '<circle cx="7" cy="15.5" r="2.2"/><circle cx="17.2" cy="15.5" r="2.2"/>' +
+      '<line x1="10" y1="7" x2="10" y2="11"/>' +
+      '</svg>',
+    minivan:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 15V7.5A1.5 1.5 0 0 1 4.5 6h11.2a2 2 0 0 1 1.7 1l2.6 4.2V15h-1.8M3 15h1.8M9 15h6"/>' +
+      '<circle cx="7" cy="15.8" r="2"/><circle cx="16.8" cy="15.8" r="2"/>' +
+      '<line x1="13" y1="6" x2="13" y2="11.5"/><line x1="3" y1="11.5" x2="20" y2="11.5"/>' +
+      '</svg>',
+    motosiklet:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="5.5" cy="16" r="3"/><circle cx="18.5" cy="16" r="3"/>' +
+      '<path d="M5.5 16l4-5h4.5l2.5 5M14 11l1.5-4H18M9.5 11L8 8.5H6"/>' +
+      '</svg>',
+    ticari:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2" y="6" width="12.5" height="9.5" rx="1"/>' +
+      '<path d="M14.5 9.5h4.2l2.8 3v3h-2M2 15.5h2.5M9.5 15.5h5"/>' +
+      '<circle cx="7" cy="16.2" r="2"/><circle cx="17.5" cy="16.2" r="2"/>' +
+      '</svg>',
+    elektrikli:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/>' +
+      '</svg>',
+    karavan:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 15.5V9a3 3 0 0 1 3-3h9.5A3.5 3.5 0 0 1 19 9.5v6h-2.5M3 15.5h5.5M14 15.5h2.5M19 15.5h3"/>' +
+      '<circle cx="11.2" cy="16" r="2.2"/>' +
+      '<rect x="6" y="9" width="4" height="3" rx="0.5"/><rect x="12.5" y="9" width="3.5" height="6.5" rx="0.5"/>' +
+      '</svg>',
+    klasik:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 14.5h1.5M19.5 14.5H21v-2.5l-3-.8-2.2-4.2H8.2L6 11.2l-3 .8v2.5"/>' +
+      '<line x1="9" y1="14.5" x2="15" y2="14.5"/>' +
+      '<circle cx="6.8" cy="15" r="2"/><circle cx="17.2" cy="15" r="2"/>' +
+      '<line x1="12" y1="7" x2="12" y2="11.2"/>' +
+      '</svg>',
+    atv:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="6" cy="16" r="2.6"/><circle cx="18" cy="16" r="2.6"/>' +
+      '<path d="M4.5 11.5h15l-1.5-2.5h-4l-1-2.5h-3L8.5 9H5.5l-1 2.5z"/>' +
+      '<line x1="8.6" y1="15.5" x2="15.4" y2="15.5"/>' +
+      '</svg>',
+    utv:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="6.2" cy="16" r="2.5"/><circle cx="17.8" cy="16" r="2.5"/>' +
+      '<path d="M4 12.5h16v2.5h-0.8M4 12.5l2-6h9l3.5 6M10.5 6.5v6M8.7 15.5h6.6"/>' +
+      '</svg>'
+  };
+
+  function getCategoryIcon(name) {
+    const low = String(name || '').toLocaleLowerCase('tr');
+    if (low.includes('elektrik')) return CATEGORY_ICONS.elektrikli;
+    if (low.includes('arazi') || low.includes('suv') || low.includes('pickup')) return CATEGORY_ICONS.suv;
+    if (low.includes('minivan') || low.includes('panelvan')) return CATEGORY_ICONS.minivan;
+    if (low.includes('motosiklet')) return CATEGORY_ICONS.motosiklet;
+    if (low.includes('ticari')) return CATEGORY_ICONS.ticari;
+    if (low.includes('karavan')) return CATEGORY_ICONS.karavan;
+    if (low.includes('klasik')) return CATEGORY_ICONS.klasik;
+    if (low === 'atv' || low.includes('atv')) return CATEGORY_ICONS.atv;
+    if (low === 'utv' || low.includes('utv')) return CATEGORY_ICONS.utv;
+    return CATEGORY_ICONS.otomobil;
+  }
 
   /* 4 Separate Opening Boxes x 8 Vehicles = 32 Real XML Vehicles */
   const HOME_SHOWCASE_GROUPS = [
@@ -98,16 +170,18 @@
     }
   ];
 
+  const initialBodyPage = document.body.getAttribute('data-page') || 'home';
+
   const state = {
+    pageKind: initialBodyPage, // static HTML page type: home | packages | guides | fuels | faq | contact
+    viewMode: initialBodyPage, // active main panel view: home | packages | guides | fuels | faq | contact | node
     treeData: null,
-    viewMode: 'home', // 'home' | 'packages' | 'guides' | 'fuels' | 'faq' | 'contact' | 'node'
     selectedNodeId: null,
     expandedIds: new Set(),
     sidebarFilter: '',
     activeSectionTab: 'all',
     activeSlideIndex: 0,
     openTreeDropdownLevel: null,
-    /* Editorial Page Sub-Filters */
     pkgLetter: 'ALL',
     pkgLevel: 'all',
     pkgSearch: '',
@@ -119,8 +193,6 @@
 
   const els = {
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
-    homeBrandBtn: document.getElementById('homeBrandBtn'),
-    mainNav: document.getElementById('mainNav'),
     sidebar: document.getElementById('sidebar'),
     categoryTree: document.getElementById('categoryTree'),
     sidebarFilterInput: document.getElementById('sidebarFilterInput'),
@@ -182,10 +254,10 @@
     return { text: 'Orta Risk', cls: 'tag-medium', cardCls: 'severity-medium' };
   }
 
-  function pkgLevelTag(lvl) {
-    if (lvl === 'entry') return 'tag';
-    if (lvl === 'mid') return 'tag-accent';
-    if (lvl === 'high') return 'tag-low';
+  function pkgTierTag(tier) {
+    if (tier === 'entry') return 'tag';
+    if (tier === 'mid') return 'tag-accent';
+    if (tier === 'high') return 'tag-low';
     return 'tag-medium';
   }
 
@@ -211,16 +283,8 @@
   }
 
   /* ========================================================================
-     1. Top Navigation Active State & Sayfa Ağacı (Page Tree Bar)
+     1. Top Page Tree Bar (Sayfa Ağacı)
      ======================================================================== */
-
-  function updateMainNavActive() {
-    const links = els.mainNav.querySelectorAll('[data-page]');
-    links.forEach(function (btn) {
-      const p = btn.getAttribute('data-page');
-      btn.classList.toggle('active', state.viewMode === p);
-    });
-  }
 
   function renderPageTree() {
     if (!state.treeData) return;
@@ -229,10 +293,10 @@
     let html =
       '<li class="page-tree-node">' +
       '<div class="page-tree-chip-group' + (isHome ? ' current' : '') + '">' +
-      '<button type="button" class="page-tree-btn" data-page="home">' +
+      '<a class="page-tree-btn" href="index.html" style="text-decoration:none;">' +
       '<span class="page-tree-lvl">ANA</span>' +
       '<span>Ana Sayfa</span>' +
-      '</button>' +
+      '</a>' +
       '</div>' +
       '</li>';
 
@@ -276,10 +340,10 @@
         '<li class="page-tree-sep" aria-hidden="true">›</li>' +
         '<li class="page-tree-node">' +
         '<div class="page-tree-chip-group current">' +
-        '<button type="button" class="page-tree-btn" data-page="' + esc(state.viewMode) + '">' +
+        '<a class="page-tree-btn" href="' + esc(meta.file) + '" style="text-decoration:none;">' +
         '<span class="page-tree-lvl">' + esc(meta.group) + '</span>' +
         '<span>' + esc(meta.title) + '</span>' +
-        '</button>' +
+        '</a>' +
         '<button type="button" class="page-tree-sibling-btn" data-tree-dd="99" aria-label="Sayfa değiştir" aria-expanded="' + (isDdOpen ? 'true' : 'false') + '">▾</button>' +
         '</div>' +
         '<div class="page-tree-dropdown' + (isDdOpen ? ' open' : '') + '" role="menu">' +
@@ -287,10 +351,10 @@
           .map(function (pk) {
             const pm = PAGE_META[pk];
             return (
-              '<button type="button" class="page-tree-dd-item' + (pk === state.viewMode ? ' active' : '') + '" data-page="' + esc(pk) + '">' +
+              '<a class="page-tree-dd-item' + (pk === state.viewMode ? ' active' : '') + '" href="' + esc(pm.file) + '" style="text-decoration:none;">' +
               '<span>' + esc(pm.title) + '</span>' +
               '<span class="page-tree-dd-count">' + esc(pm.group) + '</span>' +
-              '</button>'
+              '</a>'
             );
           })
           .join('') +
@@ -351,7 +415,7 @@
   }
 
   /* ========================================================================
-     2. Left Sidebar — 7-Level XML Category Hierarchy
+     2. Left Sidebar — 7-Level XML Category Hierarchy WITH Category Icons
      ======================================================================== */
 
   function nodeMatchesFilter(node, q) {
@@ -375,6 +439,11 @@
       });
     }
 
+    const catIconHtml =
+      node.level === 2
+        ? '<span class="tree-cat-icon">' + getCategoryIcon(node.name) + '</span>'
+        : '';
+
     let html = '<div class="tree-branch" role="treeitem" aria-expanded="' + (!isLeaf ? String(isExpanded) : 'false') + '">';
     html +=
       '<button type="button" class="tree-row lvl-' + node.level + (isExpanded && !isLeaf ? ' expanded' : '') + (isSelected ? ' selected' : '') + '" data-sidebar-node="' + esc(node.id) + '" title="' + esc(node.levelLabel + ': ' + node.name) + '">' +
@@ -382,6 +451,7 @@
       (isLeaf
         ? '<span class="tree-leaf-dot" aria-hidden="true"></span>'
         : '<svg class="tree-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>') +
+      catIconHtml +
       '<span class="tree-label">' + esc(node.name) + '</span>' +
       '</span>' +
       (!isLeaf ? '<span class="tree-count">' + formatNumber(node.leafCount) + '</span>' : '') +
@@ -425,7 +495,7 @@
   }
 
   /* ========================================================================
-     3. Main Views: Home (4 Boxes) + 5 New Editorial Pages
+     3. Main Views: Home + 5 Dedicated Editorial Pages
      ======================================================================== */
 
   function renderHomeShowcase() {
@@ -474,44 +544,56 @@
     els.mainPanel.innerHTML = html;
   }
 
-  /* Page 2: Donanım Paketleri (A - Z) */
+  /* Page 2: Markalara Göre A–Z Donanım Paketleri */
   function renderPackagesPage() {
-    const allPkgs = PagesContent.TRIM_PACKAGES.slice().sort(function (a, b) {
-      return a.name.localeCompare(b.name, 'tr');
+    const allBrands = PagesContent.BRAND_TRIM_GROUPS.slice().sort(function (a, b) {
+      return a.brand.localeCompare(b.brand, 'tr');
     });
 
     const lettersSet = new Set();
-    allPkgs.forEach(function (p) {
-      lettersSet.add(p.name.charAt(0).toLocaleUpperCase('tr'));
+    allBrands.forEach(function (b) {
+      lettersSet.add(b.brand.charAt(0).toLocaleUpperCase('tr'));
     });
     const letters = Array.from(lettersSet).sort(function (a, b) {
       return a.localeCompare(b, 'tr');
     });
 
     const q = state.pkgSearch.trim().toLocaleLowerCase('tr');
-    const filtered = allPkgs.filter(function (p) {
-      if (state.pkgLetter !== 'ALL' && p.name.charAt(0).toLocaleUpperCase('tr') !== state.pkgLetter) {
-        return false;
+
+    const filteredBrands = [];
+    allBrands.forEach(function (brandObj) {
+      const firstLetter = brandObj.brand.charAt(0).toLocaleUpperCase('tr');
+      if (state.pkgLetter !== 'ALL' && firstLetter !== state.pkgLetter) return;
+
+      const brandNameMatches = q && (brandObj.brand + ' ' + brandObj.origin).toLocaleLowerCase('tr').includes(q);
+      const matchingPackages = brandObj.packages.filter(function (pkg) {
+        if (state.pkgLevel !== 'all' && pkg.tier !== state.pkgLevel) return false;
+        if (q && !brandNameMatches) {
+          const hay = (pkg.name + ' ' + pkg.highlights + ' ' + pkg.note + ' ' + brandObj.hierarchy).toLocaleLowerCase('tr');
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (matchingPackages.length > 0) {
+        filteredBrands.push({
+          brand: brandObj.brand,
+          origin: brandObj.origin,
+          hierarchy: brandObj.hierarchy,
+          packages: matchingPackages
+        });
       }
-      if (state.pkgLevel !== 'all' && p.level !== state.pkgLevel) {
-        return false;
-      }
-      if (q) {
-        const hay = (p.name + ' ' + p.brands + ' ' + p.highlights + ' ' + p.hierarchy).toLocaleLowerCase('tr');
-        if (!hay.includes(q)) return false;
-      }
-      return true;
     });
 
     const grouped = {};
-    filtered.forEach(function (p) {
-      const ch = p.name.charAt(0).toLocaleUpperCase('tr');
+    filteredBrands.forEach(function (b) {
+      const ch = b.brand.charAt(0).toLocaleUpperCase('tr');
       if (!grouped[ch]) grouped[ch] = [];
-      grouped[ch].push(p);
+      grouped[ch].push(b);
     });
 
     const levels = [
-      { id: 'all', label: 'Tüm Seviyeler (' + allPkgs.length + ')' },
+      { id: 'all', label: 'Tüm Seviyeler (' + allBrands.length + ' Marka)' },
       { id: 'entry', label: 'Boş / Giriş' },
       { id: 'mid', label: 'Orta Paket' },
       { id: 'high', label: 'Dolu / Üst' },
@@ -520,10 +602,10 @@
 
     let html =
       '<section class="page-header-card">' +
-      '<h1 class="page-title">Otomobil Donanım ve Özel Paketler Rehberi (A–Z)</h1>' +
-      '<p class="page-lead">AMG Line, M Sport, R-Line, S line, LTZ, Highline, Lounge, Titanium, Icon gibi giriş (boş), orta, üst (dolu) ve sportif özel paketlerin içerikleri, marka içi sıralamaları ve ikinci el değerlendirmeleri.</p>' +
+      '<h1 class="page-title">Markalara Göre Donanım Paketleri (A–Z)</h1>' +
+      '<p class="page-lead">Her markanın boş (giriş), orta, dolu (üst) ve özel sportif paketlerini (AMG Line, M Sport, R-Line, S line, LTZ, Lounge, Highline, Icon vb.) A’dan Z’ye marka başlıkları altında düzenli ve kıyaslanabilir şekilde inceleyin.</p>' +
       '<div class="page-controls-bar">' +
-      '<div class="az-bar" aria-label="A-Z Harf Filtresi">' +
+      '<div class="az-bar" aria-label="Marka A-Z Harf Filtresi">' +
       '<button type="button" class="az-btn' + (state.pkgLetter === 'ALL' ? ' active' : '') + '" data-pkg-letter="ALL">Tümü</button>' +
       letters
         .map(function (ch) {
@@ -542,7 +624,7 @@
         })
         .join('') +
       '</div>' +
-      '<input type="text" id="pkgSearchInput" class="inline-filter-input" value="' + esc(state.pkgSearch) + '" placeholder="Paket veya marka ara (ör. AMG, LTZ, M Sport, Volkswagen, Fiat)...">' +
+      '<input type="text" id="pkgSearchInput" class="inline-filter-input" value="' + esc(state.pkgSearch) + '" placeholder="Marka veya paket adı ara (ör. Mercedes, AMG, BMW, LTZ, Volkswagen, Fiat)...">' +
       '</div>' +
       '</section>';
 
@@ -551,28 +633,39 @@
     });
 
     if (keys.length === 0) {
-      html += '<section class="page-header-card"><p class="page-lead">Seçilen filtrelere uygun donanım paketi bulunamadı.</p></section>';
+      html += '<section class="page-header-card"><p class="page-lead">Seçilen filtrelere uygun marka veya donanım paketi bulunamadı.</p></section>';
     } else {
       keys.forEach(function (ch) {
         html +=
           '<section class="pkg-letter-section">' +
-          '<h2 class="pkg-letter-heading">' + esc(ch) + ' (' + grouped[ch].length + ')</h2>' +
-          '<div class="pkg-grid">';
+          '<h2 class="pkg-letter-heading">' + esc(ch) + '</h2>' +
+          '<div class="brand-pkg-stack">';
 
-        grouped[ch].forEach(function (pkg) {
+        grouped[ch].forEach(function (brandObj) {
           html +=
-            '<article class="pkg-card">' +
-            '<div class="pkg-card-top">' +
-            '<div>' +
-            '<h3 class="pkg-name">' + esc(pkg.name) + '</h3>' +
-            '<div class="pkg-brands">' + esc(pkg.brands) + '</div>' +
+            '<article class="brand-pkg-card">' +
+            '<div class="brand-pkg-header">' +
+            '<div class="brand-pkg-title-group">' +
+            '<h3 class="brand-pkg-name">' + esc(brandObj.brand) + '</h3>' +
+            '<span class="brand-pkg-origin">' + esc(brandObj.origin) + '</span>' +
             '</div>' +
-            '<span class="tag ' + pkgLevelTag(pkg.level) + '">' + esc(pkg.levelLabel) + '</span>' +
+            '<div class="pkg-hierarchy">' + esc(brandObj.hierarchy) + '</div>' +
             '</div>' +
-            '<div class="pkg-hierarchy">' + esc(pkg.hierarchy) + '</div>' +
-            '<p class="pkg-text"><strong>Öne Çıkan Donanımlar:</strong> ' + esc(pkg.highlights) + '</p>' +
-            '<p class="pkg-note"><strong>Katalog Notu:</strong> ' + esc(pkg.note) + '</p>' +
-            '</article>';
+            '<div class="brand-pkg-tiers">';
+
+          brandObj.packages.forEach(function (pkg) {
+            html +=
+              '<div class="pkg-tier-box tier-' + esc(pkg.tier) + '">' +
+              '<div class="pkg-card-top">' +
+              '<h4 class="pkg-name">' + esc(pkg.name) + '</h4>' +
+              '<span class="tag ' + pkgTierTag(pkg.tier) + '">' + esc(pkg.tierLabel) + '</span>' +
+              '</div>' +
+              '<p class="pkg-text"><strong>Standart Donanım:</strong> ' + esc(pkg.highlights) + '</p>' +
+              '<p class="pkg-note"><strong>Not:</strong> ' + esc(pkg.note) + '</p>' +
+              '</div>';
+          });
+
+          html += '</div></article>';
         });
 
         html += '</div></section>';
@@ -661,10 +754,7 @@
       '<section class="page-header-card">' +
       '<h1 class="page-title">Vasıta Yakıt ve Enerji Türleri Rehberi</h1>' +
       '<p class="page-lead">Geleneksel fosil yakıtlardan (Benzin, Dizel, LPG, CNG) hibrit sistemlere (MHEV, HEV, PHEV, REEV), tam elektrikli (BEV), hidrojen (FCEV), biyoyakıt ve sentetik e-yakıtlara kadar tüm vasıta enerji türlerinin karşılaştırmalı teknik incelemesi.</p>' +
-      '</section>';
-
-    /* Quick Comparison Matrix */
-    html +=
+      '</section>' +
       '<section class="fuel-table-card">' +
       '<div class="section-header">' +
       '<div class="section-title-group">' +
@@ -691,10 +781,9 @@
         .join('') +
       '</tbody></table>' +
       '</div>' +
-      '</section>';
+      '</section>' +
+      '<div class="fuel-grid">';
 
-    /* Detailed Fuel Cards */
-    html += '<div class="fuel-grid">';
     fuels.forEach(function (f) {
       html +=
         '<article class="fuel-card">' +
@@ -1151,47 +1240,27 @@
   }
 
   /* ========================================================================
-     5. Navigation & Hash Routing
+     5. Catalog Node Selection & Cross-Page Navigation
      ======================================================================== */
-
-  function navigateToPage(pageKey, opts) {
-    const options = opts || {};
-    if (!PAGE_META[pageKey]) pageKey = 'home';
-
-    state.viewMode = pageKey;
-    state.selectedNodeId = null;
-    state.openTreeDropdownLevel = null;
-    if (pageKey !== 'contact') {
-      state.contactSubmitted = false;
-    }
-
-    els.sidebar.classList.remove('mobile-open');
-
-    if (options.updateHash !== false) {
-      const targetHash = PAGE_META[pageKey].hash;
-      if (window.location.hash !== targetHash) {
-        try {
-          window.history.pushState(null, '', targetHash);
-        } catch (_) {
-          window.location.hash = targetHash;
-        }
-      }
-    }
-
-    updateMainNavActive();
-    renderPageTree();
-    renderSidebar();
-    renderMainPanel();
-
-    if (options.scrollToTop !== false) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
 
   function selectNode(nodeId, opts) {
     const options = opts || {};
     const node = getNode(nodeId);
     if (!node) return;
+
+    /* If on a separate HTML page (e.g. donanim-paketleri.html), allow expanding sidebar branches in-place,
+       and navigate to index.html#vasita/<id> when opening a leaf or forced navigation */
+    if (state.pageKind !== 'home' && (node.isLeaf || options.forceCatalogPage)) {
+      window.location.href = 'index.html#vasita/' + encodeURIComponent(nodeId);
+      return;
+    }
+
+    if (state.pageKind !== 'home' && options.toggleIfBranch && !node.isLeaf) {
+      if (state.expandedIds.has(nodeId)) state.expandedIds.delete(nodeId);
+      else state.expandedIds.add(nodeId);
+      renderSidebar();
+      return;
+    }
 
     const wasAlreadySelected = state.viewMode === 'node' && state.selectedNodeId === nodeId;
     state.viewMode = 'node';
@@ -1231,7 +1300,6 @@
       }
     }
 
-    updateMainNavActive();
     renderPageTree();
     renderSidebar();
     renderMainPanel();
@@ -1239,25 +1307,6 @@
     if (options.scrollToTop !== false) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }
-
-  function applyHashRoute(scrollToTop) {
-    const h = window.location.hash || '';
-    if (h.startsWith('#vasita/')) {
-      const id = decodeURIComponent(h.slice('#vasita/'.length));
-      if (getNode(id)) {
-        selectNode(id, { updateHash: false, scrollToTop: scrollToTop });
-        return;
-      }
-    }
-    const keys = Object.keys(PAGE_META);
-    for (let i = 0; i < keys.length; i++) {
-      if (PAGE_META[keys[i]].hash === h) {
-        navigateToPage(keys[i], { updateHash: false, scrollToTop: scrollToTop });
-        return;
-      }
-    }
-    navigateToPage('home', { updateHash: false, scrollToTop: scrollToTop });
   }
 
   /* ========================================================================
@@ -1323,25 +1372,8 @@
       els.sidebar.classList.toggle('mobile-open');
     });
 
-    els.homeBrandBtn.addEventListener('click', function () {
-      navigateToPage('home');
-    });
-
-    /* Top Primary Nav */
-    els.mainNav.addEventListener('click', function (e) {
-      const btn = e.target.closest('[data-page]');
-      if (!btn) return;
-      navigateToPage(btn.getAttribute('data-page'));
-    });
-
-    /* Footer Links */
+    /* Footer category buttons */
     els.siteFooter.addEventListener('click', function (e) {
-      const pageBtn = e.target.closest('[data-page]');
-      if (pageBtn) {
-        navigateToPage(pageBtn.getAttribute('data-page'));
-        return;
-      }
-
       const catBtn = e.target.closest('[data-footer-cat]');
       if (catBtn && state.treeData) {
         const targetName = norm(catBtn.getAttribute('data-footer-cat'));
@@ -1349,7 +1381,7 @@
           return norm(c.name) === targetName;
         });
         if (catNode) {
-          selectNode(catNode.id, { toggleIfBranch: false });
+          selectNode(catNode.id, { toggleIfBranch: false, forceCatalogPage: true });
         }
       }
     });
@@ -1371,17 +1403,20 @@
       if (state.treeData) {
         state.expandedIds.add(state.treeData.root.id);
       }
-      navigateToPage('home');
+      if (state.pageKind === 'home') {
+        state.viewMode = 'home';
+        state.selectedNodeId = null;
+        try {
+          window.history.pushState(null, '', 'index.html');
+        } catch (_) {}
+        renderPageTree();
+        renderMainPanel();
+      }
+      renderSidebar();
     });
 
     /* Top Page Tree Bar */
     els.pageTreeList.addEventListener('click', function (e) {
-      const pageBtn = e.target.closest('[data-page]');
-      if (pageBtn) {
-        navigateToPage(pageBtn.getAttribute('data-page'));
-        return;
-      }
-
       const ddBtn = e.target.closest('[data-tree-dd]');
       if (ddBtn) {
         e.stopPropagation();
@@ -1393,7 +1428,7 @@
 
       const selBtn = e.target.closest('[data-tree-select]');
       if (selBtn) {
-        selectNode(selBtn.getAttribute('data-tree-select'), { toggleIfBranch: false });
+        selectNode(selBtn.getAttribute('data-tree-select'), { toggleIfBranch: false, forceCatalogPage: true });
       }
     });
 
@@ -1402,11 +1437,10 @@
       const openNodeBtn = e.target.closest('[data-open-node]');
       if (openNodeBtn) {
         const id = openNodeBtn.getAttribute('data-open-node');
-        if (id) selectNode(id, { toggleIfBranch: false });
+        if (id) selectNode(id, { toggleIfBranch: false, forceCatalogPage: true });
         return;
       }
 
-      /* Packages A-Z filters */
       const pkgLetterBtn = e.target.closest('[data-pkg-letter]');
       if (pkgLetterBtn) {
         state.pkgLetter = pkgLetterBtn.getAttribute('data-pkg-letter');
@@ -1421,7 +1455,6 @@
         return;
       }
 
-      /* Guides category filter */
       const guideCatBtn = e.target.closest('[data-guide-cat]');
       if (guideCatBtn) {
         state.guideCategory = guideCatBtn.getAttribute('data-guide-cat');
@@ -1429,7 +1462,6 @@
         return;
       }
 
-      /* FAQ category filter & accordion toggle */
       const faqCatBtn = e.target.closest('[data-faq-cat]');
       if (faqCatBtn) {
         state.faqCategory = faqCatBtn.getAttribute('data-faq-cat');
@@ -1446,7 +1478,6 @@
         return;
       }
 
-      /* Dossier Section Tabs & Slider */
       const tabBtn = e.target.closest('[data-section-tab]');
       if (tabBtn) {
         state.activeSectionTab = tabBtn.getAttribute('data-section-tab');
@@ -1491,7 +1522,7 @@
       els.globalSearchDropdown.classList.remove('open');
       els.globalSearchInput.value = '';
       els.globalSearchClear.classList.remove('visible');
-      selectNode(id, { toggleIfBranch: false });
+      selectNode(id, { toggleIfBranch: false, forceCatalogPage: true });
     });
 
     document.addEventListener('click', function (e) {
@@ -1505,7 +1536,20 @@
     });
 
     window.addEventListener('hashchange', function () {
-      applyHashRoute(true);
+      if (state.pageKind !== 'home') return;
+      const h = window.location.hash || '';
+      if (h.startsWith('#vasita/')) {
+        const id = decodeURIComponent(h.slice('#vasita/'.length));
+        if (getNode(id)) {
+          selectNode(id, { updateHash: false, scrollToTop: true });
+          return;
+        }
+      }
+      state.viewMode = 'home';
+      state.selectedNodeId = null;
+      renderPageTree();
+      renderSidebar();
+      renderMainPanel();
     });
 
     document.addEventListener('keydown', function (e) {
@@ -1547,10 +1591,24 @@
       const catCount = treeData.root.children.length;
       const totalLeaves = treeData.leafList.length;
       const statText = catCount + ' Kategori · ' + formatNumber(totalLeaves) + ' Versiyon';
-      els.catalogSummaryBadge.textContent = statText;
+      if (els.catalogSummaryBadge) els.catalogSummaryBadge.textContent = statText;
       if (els.footerStatsText) els.footerStatsText.textContent = statText;
 
-      applyHashRoute(false);
+      if (state.pageKind === 'home') {
+        const h = window.location.hash || '';
+        if (h.startsWith('#vasita/')) {
+          const id = decodeURIComponent(h.slice('#vasita/'.length));
+          if (getNode(id)) {
+            selectNode(id, { updateHash: false, scrollToTop: false });
+            return;
+          }
+        }
+      }
+
+      state.viewMode = state.pageKind;
+      renderPageTree();
+      renderSidebar();
+      renderMainPanel();
     } catch (err) {
       els.mainPanel.innerHTML =
         '<section class="directory-header"><h1 class="directory-title">XML Yükleme Hatası</h1><p class="directory-desc">' +

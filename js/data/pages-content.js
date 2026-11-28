@@ -1,6 +1,6 @@
 /* ==========================================================================
    OTOKATALOG — Editorial Pages Dataset
-   1. A-Z Trim & Special Packages (Donanım Paketleri)
+   1. Brand-Grouped A-Z Trim & Special Packages (Donanım Paketleri)
    2. Driver Knowledge Hub (Bilinmesi Gerekenler)
    3. Complete Vehicle Fuel & Energy Types (Vasıta Yakıt Türleri)
    4. Frequently Asked Questions (S.S.S.)
@@ -11,387 +11,229 @@
   window.OtoKatalog = window.OtoKatalog || {};
 
   /* ------------------------------------------------------------------------
-     1. DONANIM PAKETLERİ (A - Z)
-     level: 'entry' (Boş / Giriş) | 'mid' (Orta) | 'high' (Dolu / Üst) | 'sport' (Sportif / Özel)
+     1. MARKALARA GÖRE A–Z DONANIM PAKETLERİ
+     tier: 'entry' (Boş / Giriş) | 'mid' (Orta) | 'high' (Dolu / Üst) | 'sport' (Sportif / Özel)
      ------------------------------------------------------------------------ */
-  const TRIM_PACKAGES = [
+  const BRAND_TRIM_GROUPS = [
     {
-      name: 'Active',
-      brands: 'Peugeot',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Active → Allure → GT',
-      highlights: 'Temel güvenlik sistemleri, dijital klima (modele göre manuel/otomatik), standart LED gündüz farları, 16 inç çelik veya alaşım jant.',
-      note: 'Filo ve bütçe odaklı kullanıcılar için idealdir. İkinci elde Active Prime ara serisi daha zengin ekran ve park sensörü sunar.'
+      brand: 'Alfa Romeo',
+      origin: 'İtalya',
+      hierarchy: 'Progression → Distinctive → Super / Sprint → Veloce / Quadrifoglio',
+      packages: [
+        { name: 'Progression', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Temel güvenlik, manuel/tek bölgeli klima, standart kumaş koltuklar ve temel ses sistemi.', note: '147, 156, 159 ve Giulietta modellerinin giriş paketidir; Progression Plus ara serisi alaşım jant ve sis farı ekler.' },
+        { name: 'Distinctive / Super', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Çift bölgeli otomatik klima, hız sabitleyici, deri veya kadife döşeme, krom detaylar ve arka park sensörü.', note: 'Alfa Romeo ailesinde ikinci elde en çok aranan dengeli üst donanım seviyesidir.' },
+        { name: 'Veloce / Sprint', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Sportif gövde tamponları, Brembo kırmızı kaliperler, alüminyum vites kulakçıkları, yan destekli spor koltuklar ve sert spor süspansiyon.', note: 'Giulia, Stelvio ve Giulietta’da markanın sürüş odaklı özel sportif donanımıdır.' }
+      ]
     },
     {
-      name: 'Advance',
-      brands: 'Toyota / Hyundai',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Life / Vision → Advance → Premium / Flame',
-      highlights: 'Çift bölgeli otomatik klima, geri görüş kamerası, hız sabitleyici, katlanır yan aynalar ve alaşım jantlar.',
-      note: 'Fiyat/donanım dengesi yüksek olduğu için ikinci el piyasasında hızlı el değiştirir.'
+      brand: 'Audi',
+      origin: 'Almanya',
+      hierarchy: 'Base / Design → Advanced → S line',
+      packages: [
+        { name: 'Design / Base', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Standart LED farlar, Audi Virtual Cockpit (yeni nesil), temel kumaş koltuklar ve konfor odaklı jant-süspansiyon ayarı.', note: 'A3 ve A4 giriş versiyonlarında konfor önceliklidir; opsiyon listesi araçtan araca ciddi farklılık gösterir.' },
+        { name: 'Advanced', tier: 'mid', tierLabel: 'Orta / Üst', highlights: 'Krom dış detaylar, 17-18 inç alaşım jantlar, çift bölgeli klima, ön-arka park sensörleri ve gelişmiş iç aydınlatma.', note: 'S line’ın sert spor süspansiyonunu istemeyenler için şık ve konforlu orta-üst seçenektir.' },
+        { name: 'S line', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Petek dokulu S line ön panjur ve tamponlar, alçaltılmış spor süspansiyon, S logolu spor koltuklar, mat alüminyum iç kaplamalar ve siyah tavan döşemesi.', note: 'Motor gücünü artırmaz; görsel sportiflik ve ikinci el değer koruması açısından Audi’nin en çok talep gören paketidir.' }
+      ]
     },
     {
-      name: 'Allure',
-      brands: 'Peugeot',
-      level: 'high',
-      levelLabel: 'Orta / Üst',
-      hierarchy: 'Active → Allure → GT',
-      highlights: '3D i-Cockpit gösterge, anahtarsız giriş ve çalıştırma, yarı deri/kumaş koltuklar, karartılmış arka camlar ve 17-18 inç elmas kesim jantlar.',
-      note: 'GT paketinin sert süspansiyonu veya yüksek fiyatını istemeyenler için Peugeot ailesinin en dengeli dolu paketidir.'
+      brand: 'BMW',
+      origin: 'Almanya',
+      hierarchy: 'Standart / First Edition → Sport Line / Luxury Line → M Sport (M Paket)',
+      packages: [
+        { name: 'Standart / Pure', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'LED farlar, Live Cockpit, temel kumaş/Sensatec koltuklar ve standart konfor süspansiyonu.', note: 'BMW’de pek çok donanım opsiyonel sunulduğu için standart paketli araçlarda şasi numarasına göre donanım sorgulaması önemlidir.' },
+        { name: 'Sport Line / Luxury Line', tier: 'mid', tierLabel: 'Orta / Üst', highlights: 'Sport Line’da parlak siyah dış detaylar ve spor koltuklar; Luxury Line’da krom çerçeveler, ahşap trimler ve konfor koltukları öne çıkar.', note: 'M Sport’a göre daha yumuşak süspansiyon sunduğu için uzun yol ve şehir içi konforu yüksektir.' },
+        { name: 'M Sport (M Paket)', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Aerodinamik M tampon ve marşpiyeller, alçaltılmış M Sport süspansiyon, 3 kollu kalın M direksiyon, alcantara/deri spor koltuklar, antrasit tavan ve 18-19 inç M jantlar.', note: 'Gerçek M motoru değil tasarım/yürüyen aksam paketidir. Türkiye ikinci el piyasasında en yüksek prim ve talep gören BMW paketidir.' }
+      ]
     },
     {
-      name: 'AMG Line (AMG Paket)',
-      brands: 'Mercedes-Benz',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Style → Progressive / Avantgarde → AMG Line',
-      highlights: 'Sportif ön-arka AMG tamponlar, elmas desenli panjur, alçaltılmış spor süspansiyon, delikli ön fren diskleri, altı düz spor direksiyon, Artico/Dinamica süet koltuklar ve siyah tavan döşemesi.',
-      note: 'Gerçek AMG motoru değil tasarım ve yürüyen aksam paketidir. Türkiye ikinci el pazarında standart paketlere göre belirgin değer avantajı ve yüksek talep görür.'
+      brand: 'Chevrolet',
+      origin: 'ABD / G. Kore',
+      hierarchy: 'LS → LT / LT Plus → LTZ',
+      packages: [
+        { name: 'LS', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, kapaklı çelik jantlar, standart kumaş döşeme ve temel güvenlik ekipmanları.', note: 'Cruze ve Aveo’nun başlangıç donanımıdır; hız sabitleyici ve alaşım jant bulunmaz.' },
+        { name: 'LT / LT Plus', tier: 'mid', tierLabel: 'Orta', highlights: 'Alaşım jantlar, sis farı, arka park sensörü, deri direksiyon; LT Plus ile dijital klima ve hız sabitleyici eklenir.', note: 'Bütçe/donanım dengesi açısından en rasyonel orta pakettir.' },
+        { name: 'LTZ', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Dijital otomatik klima, hız sabitleyici, MyLink dokunmatik ekran, geri görüş kamerası, yağmur/far sensörü, 17 inç jant ve opsiyonel deri/sunroof.', note: 'Chevrolet Cruze, Aveo ve Captiva modellerinin en dolu ve ikinci elde en hızlı satılan paketidir.' }
+      ]
     },
     {
-      name: 'Avantgarde',
-      brands: 'Mercedes-Benz',
-      level: 'mid',
-      levelLabel: 'Orta / Üst',
-      hierarchy: 'Style → Avantgarde → Exclusive / AMG Line',
-      highlights: 'Büyük yıldızlı sportif ön ızgara, krom dış detaylar, konfor odaklı süspansiyon, ambiyans aydınlatma ve deri/kumaş kombinasyonlu koltuklar.',
-      note: 'AMG Line’a göre daha yumuşak süspansiyon ve kalın yanaklı lastik sunduğu için bozuk şehir yollarında daha konforludur.'
-    },
-    {
-      name: 'Business',
-      brands: 'Volkswagen / Skoda',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Impression → Business → Elegance / R-Line',
-      highlights: 'Üç bölgeli tam otomatik klima, hız sabitleyici, ön-arka park sensörü, LED farlar ve 17 inç alaşım jant.',
-      note: 'Özellikle Passat B8.5 döneminde en çok tercih edilen kurumsal/aile paketidir; eksik kalan hayalet ekran ve cam tavan opsiyonla eklenmiş olabilir.'
-    },
-    {
-      name: 'Comfortline',
-      brands: 'Volkswagen',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Trendline → Comfortline → Highline',
-      highlights: 'Çift bölgeli Climatronic klima, ön-arka park sensörleri, hız sabitleyici, alaşım jantlar, deri direksiyon ve bel destekli konfor koltuklar.',
-      note: 'Golf 7 ve Passat B8’de temel konfor donanımlarının tamamını sunduğu için fiyat/performans açısından çok tutulur.'
-    },
-    {
-      name: 'Cosmo',
-      brands: 'Opel',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Essentia → Enjoy / Edition → Cosmo',
-      highlights: 'AFL+ bi-xenon adaptif farlar, yarı deri/tam deri koltuklar, elektronik park freni, çift bölgeli dijital klima ve gelişmiş ses sistemi.',
-      note: 'Astra J ve Insignia A nesillerinde en dolu donanımdır; adaptif far beyinleri ve elektronik park freni alımda kontrol edilmelidir.'
-    },
-    {
-      name: 'Distinctive',
-      brands: 'Alfa Romeo',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Progression → Distinctive → Sportiva / Quadrifoglio',
-      highlights: 'Çift bölgeli otomatik klima, hız sabitleyici, deri veya kadife döşeme, krom çerçeveler, arka park sensörü ve çok kollu alaşım jantlar.',
-      note: 'Alfa Romeo 147, 156, 159 ve Giulietta modellerinde koleksiyon ve günlük kullanımda en çok aranan üst donanım seviyesidir.'
-    },
-    {
-      name: 'Dream',
-      brands: 'Toyota',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Vision → Dream → Flame → Passion X-Pack',
-      highlights: 'Çift bölgeli otomatik klima, geri görüş kamerası, kablosuz şarj, 16 inç alüminyum jantlar, dijital gösterge ve Apple CarPlay / Android Auto.',
-      note: 'Corolla 12. nesilde Vision’ın temel eksiklerini kapatan en popüler orta pakettir.'
-    },
-    {
-      name: 'Easy',
-      brands: 'Fiat',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Easy → Urban → Lounge',
-      highlights: 'Manuel klima, 15/16 inç kapaklı jant, temel multimedya/Bluetooth, elektrikli camlar ve yokuş kalkış desteği.',
-      note: 'Egea ailesinin giriş paketidir. Easy Plus opsiyon paketi eklenmiş araçlarda dokunmatik ekran, sis farı ve hız sabitleyici bulunur.'
-    },
-    {
-      name: 'Edition',
-      brands: 'Opel',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Edition → Elegance → GS / Ultimate',
-      highlights: 'LED farlar, temel dokunmatik ekran, şerit takip ve hız sınırlayıcı; jant ve koltuk kaplaması giriş seviyesindedir.',
-      note: 'Güncel Corsa, Astra ve Crossland serilerinde başlangıç paketidir.'
-    },
-    {
-      name: 'Elegance',
-      brands: 'Honda / Opel / Volkswagen / Skoda',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Entry → Mid → Elegance',
-      highlights: 'Isıtmalı koltuklar, sunroof veya cam tavan (modele göre), geri görüş kamerası, anahtarsız giriş, LED aydınlatma ve gelişmiş sürüş destekleri.',
-      note: 'Honda Civic FC5’te en çok satılan orta-üst pakettir; VW Passat B8.5’te ise en dolu donanım seviyesini temsil eder.'
-    },
-    {
-      name: 'Elite / Elite Plus',
-      brands: 'Hyundai',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Jump → Style → Elite → Elite Plus',
-      highlights: 'Panoramik açılır cam tavan, deri koltuklar, koltuk ısıtma/soğutma, elektrikli bagaj, 360 derece kamera ve Krell/Bose premium ses sistemi.',
-      note: 'Tucson ve i20 ailelerinin zirve paketidir; sunduğu donanım zenginliğiyle ikinci elde çok yüksek talep görür.'
-    },
-    {
-      name: 'Essential',
-      brands: 'Dacia',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Essential → Expression → Journey / Extreme',
-      highlights: 'Manuel klima, sade medya kontrolü, temel güvenlik donanımları ve çelik jantlar.',
-      note: 'En ulaşılabilir başlangıç paketidir; ticari ve kırsal kullanım için sade, arıza riski düşük bir donanım sunar.'
-    },
-    {
-      name: 'Executive / Executive+',
-      brands: 'Honda',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Premium → Elegance → Executive / Executive+',
-      highlights: 'Tam deri döşeme, sunroof, tam LED farlar, Honda Sensing güvenlik paketi, elektrikli sürücü koltuğu ve kablosuz şarj.',
-      note: 'Civic ve CR-V modellerinde en yüksek donanım seviyesidir.'
-    },
-    {
-      name: 'Feel / Feel Bold',
-      brands: 'Citroën',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
+      brand: 'Citroën',
+      origin: 'Fransa',
       hierarchy: 'Live / Feel → Feel Bold → Shine / Shine Bold',
-      highlights: 'Konfor odaklı koltuklar, dokunmatik ekran, temel sürüş destekleri; Feel Bold ile alaşım jant, geri görüş kamerası ve dijital klima eklenir.',
-      note: 'Feel Bold, giriş paketine göre fiyat farkını fazlasıyla hak eden ara donanımdır.'
+      packages: [
+        { name: 'Feel', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Konfor odaklı koltuklar, temel dokunmatik ekran, şerit takip ve hız sınırlayıcı.', note: 'C3, C4 ve C-Elysée serilerinde başlangıç donanımıdır.' },
+        { name: 'Feel Bold', tier: 'mid', tierLabel: 'Orta', highlights: 'Çift bölgeli otomatik klima, geri görüş kamerası, alaşım jantlar ve LED sis farları.', note: 'Giriş paketine göre temel konfor eksiklerini tamamlayan en mantıklı ara pakettir.' },
+        { name: 'Shine / Shine Bold', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Advanced Comfort koltuklar, 360° kamera, panoramik cam tavan, elektrikli bagaj, adaptif hız sabitleyici ve anahtarsız giriş.', note: 'C4, C4 X ve C5 Aircross modellerinin en dolu ve en konforlu paketidir.' }
+      ]
     },
     {
-      name: 'Flame / Flame X-Pack',
-      brands: 'Toyota',
-      level: 'high',
-      levelLabel: 'Orta / Üst',
-      hierarchy: 'Vision → Dream → Flame → Flame X-Pack → Passion X-Pack',
-      highlights: 'Anahtarsız giriş-çalıştırma, ambiyans aydınlatma, 17 inç jant; X-Pack ile açılır sunroof, kör nokta uyarısı ve arka çapraz trafik uyarısı gelir.',
-      note: 'Sunroof isteyen Corolla kullanıcıları için en dengeli pakettir.'
+      brand: 'Dacia',
+      origin: 'Romanya',
+      hierarchy: 'Essential → Expression → Journey / Extreme',
+      packages: [
+        { name: 'Essential', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, çelik jantlar, telefon tutuculu sade medya kontrolü ve temel güvenlik donanımları.', note: 'En ulaşılabilir başlangıç paketidir; ticari ve arazi kullanımında sade ve az arızalıdır.' },
+        { name: 'Expression', tier: 'mid', tierLabel: 'Orta', highlights: '8 inç dokunmatik ekran (CarPlay/Android Auto), arka park sensörü, hız sabitleyici ve 16 inç alaşım jant.', note: 'Duster ve Sandero Stepway’de günlük kullanım için gereken tüm temel donanımları sunar.' },
+        { name: 'Journey / Extreme', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Otomatik klima, eller serbest Dacia kart, 360°/geri görüş kamerası, kör nokta uyarısı ve Extreme’de yıkanabilir MicroCloud döşeme ile bakır dış detaylar.', note: 'Duster’da ikinci el değeri en yüksek dolu paketlerdir.' }
+      ]
     },
     {
-      name: 'FR (Formula Racing)',
-      brands: 'Seat',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Style → Xcellence → FR',
-      highlights: 'Sportif FR tamponlar, çift egzoz çıkışı tasarımı, kırmızı dikişli spor koltuk ve direksiyon, sürüş profili seçimi (Eco/Normal/Sport) ve daha sert spor süspansiyon.',
-      note: 'Seat Leon ve Ibiza modellerinde markanın imzası haline gelmiş sportif pakettir; ikinci el likiditesi Style’dan yüksektir.'
+      brand: 'Fiat',
+      origin: 'İtalya / Türkiye',
+      hierarchy: 'Easy → Urban → Lounge (Cross: Street → Urban → Lounge)',
+      packages: [
+        { name: 'Easy', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, 15/16 inç kapaklı jant, Bluetooth teyp ve yokuş kalkış desteği (Easy Plus ile ekran ve hız sabitleyici eklenir).', note: 'Egea ailesinin filo ve bütçe odaklı giriş paketidir.' },
+        { name: 'Urban', tier: 'mid', tierLabel: 'Orta', highlights: 'Full LED ön-arka farlar, dijital otomatik klima, 7 inç CarPlay/Android Auto ekranı, 16 inç stil jantlar ve deri direksiyon.', note: 'Fiat Egea’nın açık ara en dengeli ve fiyat/performans açısından en çok tercih edilen paketidir.' },
+        { name: 'Lounge', tier: 'high', tierLabel: 'Dolu / Üst', highlights: '10 inç geniş ekran, 7 inç dijital gösterge, anahtarsız giriş-çalıştırma, geri görüş kamerası, 17 inç elmas kesim jant, krom çıtalar ve kör nokta uyarısı.', note: 'Egea’nın en dolu paketidir; 17 inç ince yanaklı lastikler Urban’a göre sürüşü hafif sertleştirir.' }
+      ]
     },
     {
-      name: 'GT / GT-Line',
-      brands: 'Peugeot / Kia / Renault',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Active / Cool → Allure / Elegance → GT-Line / GT',
-      highlights: 'Siyah tavan, özel GT ön panjur, Matrix/Full LED farlar, alcantara veya nappa spor koltuklar, direksiyondan vites kulakçıkları ve büyük çaplı spor jantlar.',
-      note: 'Hem estetik hem de donanım açısından markaların en dolu ve en prestijli paketidir.'
-    },
-    {
-      name: 'Highline',
-      brands: 'Volkswagen',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Trendline → Comfortline → Highline',
-      highlights: 'Alcantara/deri koltuklar, fabrika çıkışlı LED/Bi-Xenon farlar, 17-18 inç jantlar, katlanır ayna, ambiyans aydınlatma ve (modele göre) dijital kokpit.',
-      note: 'VW grubunda 2020 öncesi dönemin en çok aranan üst donanım paketidir.'
-    },
-    {
-      name: 'Icon',
-      brands: 'Renault',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Joy → Touch → Icon (Güncel: Techno / Esprit Alpine)',
-      highlights: 'Pure Vision LED farlar, eller serbest Renault kart sistemi, elektrikli park freni, otomatik klima, yarı deri koltuklar ve Multi-Sense sürüş modları.',
-      note: 'Clio ve Megane serilerinde Joy ile arasında büyük konfor ve yalıtım/algı farkı bulunur.'
-    },
-    {
-      name: 'Impression',
-      brands: 'Volkswagen',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Impression → Life → Style → R-Line',
-      highlights: 'Dijital gösterge ve dokunmatik ekran standart olsa da manuel şanzıman, sade koltuk kumaşı, temel LED far ve sınırlı konfor opsiyonları bulunur.',
-      note: 'Golf 8, Polo ve Caddy 5’te giriş seviyesidir; geri görüş kamerası ve hız sabitleyici opsiyonel olabilir.'
-    },
-    {
-      name: 'Joy',
-      brands: 'Renault',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Joy → Touch → Icon',
-      highlights: 'Manuel klima, kapaklı çelik jantlar, halojen/temel LED farlar, sade ses sistemi ve temel güvenlik ekipmanları.',
-      note: 'Kiralama ve filo kullanımında çok yaygındır; ikinci el alımda kilometre ve bakım geçmişi titizlikle incelenmelidir.'
-    },
-    {
-      name: 'Life',
-      brands: 'Volkswagen',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Impression → Life → Style → R-Line',
-      highlights: 'Otomatik klima, kablosuz şarj, anahtarsız çalıştırma, 16 inç alaşım jantlar, ön-arka park sensörleri ve 10 renk ambiyans aydınlatma.',
-      note: 'Golf 8 ve yeni nesil VW modellerinde Comfortline’ın yerini alan dengeli orta pakettir.'
-    },
-    {
-      name: 'Lounge',
-      brands: 'Fiat',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Easy → Urban → Lounge',
-      highlights: '10 inç geniş ekran, 7 inç dijital gösterge, anahtarsız giriş-çalıştırma, geri görüş kamerası, 17 inç elmas kesim jantlar, krom çıtalar ve kör nokta uyarısı.',
-      note: 'Fiat Egea ailesinin en dolu paketidir; 17 inç ince yanaklı lastikler Urban’a göre sürüşü bir miktar sertleştirir.'
-    },
-    {
-      name: 'LS',
-      brands: 'Chevrolet',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'LS → LT → LTZ',
-      highlights: 'Manuel klima, standart kumaş döşeme, temel ses sistemi ve kapaklı jantlar.',
-      note: 'Chevrolet Cruze ve Aveo modellerinin başlangıç donanımıdır.'
-    },
-    {
-      name: 'LT',
-      brands: 'Chevrolet',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'LS → LT → LTZ',
-      highlights: 'Alaşım jantlar, sis farları, park sensörü, deri direksiyon ve gelişmiş yol bilgisayarı (LT Plus ile dijital klima ve hız sabitleyici).',
-      note: 'Chevrolet modellerinde fiyat-donanım dengesi en makul orta seviyedir.'
-    },
-    {
-      name: 'LTZ',
-      brands: 'Chevrolet',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'LS → LT → LTZ',
-      highlights: 'Dijital klima, hız sabitleyici, MyLink multimedya ekranı, geri görüş kamerası, yağmur/far sensörü, 17 inç alaşım jantlar ve opsiyonel deri/sunroof.',
-      note: 'Chevrolet Cruze, Aveo ve Captiva’da en dolu ve ikinci elde en çok tercih edilen pakettir.'
-    },
-    {
-      name: 'M Sport (M Paket)',
-      brands: 'BMW',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Standart → Sport Line / Luxury Line → M Sport',
-      highlights: 'Aerodinamik M ön/arka tampon ve marşpiyeller, M Sport alçaltılmış süspansiyon, 3 kollu kalın M deri direksiyon, alcantara/deri yan destekli spor koltuklar, antrasit tavan ve 18-19 inç M jantlar.',
-      note: 'BMW’de ikinci el değerini en yüksek tutan pakettir. Sert M süspansiyon ve Run-Flat lastik birleşimi bozuk zeminlerde konforu azaltabilir.'
-    },
-    {
-      name: 'Passion X-Pack',
-      brands: 'Toyota',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Vision → Dream → Flame → Passion X-Pack',
-      highlights: 'Head-Up Display (ön cam yansıtma), tam LED projektör farlar, deri/kumaş ısıtmalı koltuklar, sunroof, elektrikli bel desteği ve tam Toyota Safety Sense paketi.',
-      note: 'Corolla ve C-HR ailelerinin en dolu versiyonudur.'
-    },
-    {
-      name: 'R-Line',
-      brands: 'Volkswagen',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Impression → Life → Style → R-Line',
-      highlights: 'R-Line sportif tamponlar ve arka difüzör, spor süspansiyon, R logolu entegre başlıklı spor koltuklar, siyah tavan döşemesi ve 17-19 inç özel jantlar.',
-      note: 'Golf, Tiguan, T-Roc ve Passat modellerinde görsel cazibesi en yüksek sportif pakettir.'
-    },
-    {
-      name: 'S line',
-      brands: 'Audi',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Advanced → S line',
-      highlights: 'Agresif S line tampon ve petek ızgara, spor süspansiyon, S logolu spor koltuklar, mat fırçalanmış alüminyum iç kaplamalar, siyah tavan ve büyük spor jantlar.',
-      note: 'Audi A3, A4, A5, A6 ve Q serilerinde Advanced’a kıyasla sportif görünüm ve yüksek ikinci el primi sağlar.'
-    },
-    {
-      name: 'Shine / Shine Bold',
-      brands: 'Citroën',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
-      hierarchy: 'Feel → Feel Bold → Shine → Shine Bold',
-      highlights: 'Advanced Comfort koltuklar, 360 derece kamera, panoramik cam tavan, elektrikli bagaj, adaptif hız sabitleyici ve tam LED aydınlatma.',
-      note: 'C4, C4 X ve C5 Aircross modellerinin en zengin donanım paketidir.'
-    },
-    {
-      name: 'ST-Line',
-      brands: 'Ford',
-      level: 'sport',
-      levelLabel: 'Sportif / Özel',
-      hierarchy: 'Trend X → Titanium → ST-Line',
-      highlights: 'Petek dokulu siyah ön ızgara, sportif gövde kiti, 10 mm alçaltılmış spor süspansiyon, kırmızı dikişli düz tabanlı direksiyon ve (Focus’ta) bağımsız arka süspansiyon avantajı.',
-      note: 'Ford Focus ve Puma’da sürüş dinamiğini ve görsel sportifliği zirveye taşıyan özel pakettir.'
-    },
-    {
-      name: 'Style',
-      brands: 'Volkswagen / Hyundai / Skoda / Seat',
-      level: 'mid',
-      levelLabel: 'Orta / Üst',
-      hierarchy: 'Giriş → Style → Üst / Sportif',
-      highlights: 'LED farlar, dijital gösterge, otomatik klima, alaşım jantlar ve temel sürüş asistanları. (VW Golf 8’de Style, Life’ın üstünde IQ.Light Matrix far ve elektrikli sürücü koltuğuyla gelir.)',
-      note: 'Markaya göre konumu değişir: Hyundai’de orta, VW’de üst-konfor, Seat’ta ise giriş-orta seviyesidir.'
-    },
-    {
-      name: 'Titanium',
-      brands: 'Ford',
-      level: 'high',
-      levelLabel: 'Dolu / Üst',
+      brand: 'Ford',
+      origin: 'ABD / Almanya',
       hierarchy: 'Trend / Trend X → Titanium → ST-Line / Vignale',
-      highlights: 'Anahtarsız giriş ve çalıştırma, çift bölgeli otomatik klima, krom dış detaylar, park asistanı, yağmur/far sensörleri ve konforlu süspansiyon ayarı.',
-      note: 'Focus, Fiesta, Kuga ve Courier modellerinde konfor odaklı en popüler üst pakettir.'
+      packages: [
+        { name: 'Trend / Trend X', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, temel multimedya, standart jantlar; Trend X ile hız sabitleyici, sis farı ve alaşım jant gelir.', note: 'Focus, Fiesta ve Courier’da şasi dinamikleri üst paketlerle aynıdır fakat kabin donanımı sadedir.' },
+        { name: 'Titanium', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Anahtarsız giriş ve çalıştırma, çift bölgeli otomatik klima, krom dış detaylar, park asistanı, yağmur/far sensörleri ve konforlu süspansiyon.', note: 'Ford ailesinde konfor odaklı en popüler ve likit üst pakettir.' },
+        { name: 'ST-Line', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Siyah petek ön ızgara, sportif gövde kiti, 10 mm alçaltılmış spor süspansiyon, kırmızı dikişli düz direksiyon ve (Focus’ta) bağımsız arka süspansiyon avantajı.', note: 'Sürüş dinamiği ve dış tasarım açısından Ford’un en çok aranan özel sportif paketidir.' }
+      ]
     },
     {
-      name: 'Touch',
-      brands: 'Renault',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Joy → Touch → Icon',
-      highlights: 'Dijital klima, 7 inç dokunmatik ekran, arka park sensörü, hız sabitleyici, LED farlar ve 16 inç alaşım jant.',
-      note: 'Joy’dan belirgin biçimde daha doludur ve aile kullanıcıları için Renault’nun en rasyonel paketidir.'
+      brand: 'Honda',
+      origin: 'Japonya',
+      hierarchy: 'Premium → Elegance → Executive / Executive+',
+      packages: [
+        { name: 'Premium', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Otomatik klima, hız sabitleyici, temel multimedya ve alaşım jant; sunroof ve ön park sensörü bulunmaz.', note: 'Civic FC5 ve FE1 serilerinde temel donanım seviyesidir.' },
+        { name: 'Elegance', tier: 'mid', tierLabel: 'Orta / Üst', highlights: 'Açılır sunroof, ısıtmalı ön koltuklar, geri görüş kamerası, ön-arka park sensörleri ve LED aydınlatma.', note: 'Türkiye’de Honda Civic denildiğinde en çok satılan ve aranan referans pakettir.' },
+        { name: 'Executive / Executive+', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Tam deri koltuklar, anahtarsız giriş-çalıştırma, elektrikli sürücü koltuğu, kablosuz şarj ve tam Honda Sensing güvenlik asistanları.', note: 'Civic, Accord ve CR-V modellerinin zirve donanımıdır.' }
+      ]
     },
     {
-      name: 'Trend / Trend X',
-      brands: 'Ford',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Trend → Trend X → Titanium',
-      highlights: 'Temel güvenlik, manuel klima, çelik veya basit alaşım jantlar; Trend X ile hız sabitleyici, sis farı ve küçük alaşım jant eklenir.',
-      note: 'Filo kullanımında sık görülür; şasi ve sürüş dinamiği üst paketlerle aynıdır fakat kabin donanımı sadedir.'
+      brand: 'Hyundai',
+      origin: 'Güney Kore',
+      hierarchy: 'Jump → Style → Elite / Elite Plus',
+      packages: [
+        { name: 'Jump', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, standart jantlar, temel güvenlik sistemleri ve sade kabin kaplamaları.', note: 'i10, i20 ve Bayon modellerinin ekonomik başlangıç donanımıdır.' },
+        { name: 'Style', tier: 'mid', tierLabel: 'Orta', highlights: '8 inç dokunmatik ekran (CarPlay/Android Auto), geri görüş kamerası, alaşım jantlar, hız sabitleyici ve (modele göre) açılır cam tavan.', note: 'i20 ve Bayon’da Style Plus / Style paketleri en yüksek satış hacmine sahiptir.' },
+        { name: 'Elite / Elite Plus', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Panoramik cam tavan, deri döşeme, koltuk ısıtma-soğutma, elektrikli bagaj, 360° kamera ve Krell/Bose ses sistemi.', note: 'Tucson ve Elantra’da sınıfının en zengin donanım listesini sunan en dolu pakettir.' }
+      ]
     },
     {
-      name: 'Urban',
-      brands: 'Fiat',
-      level: 'mid',
-      levelLabel: 'Orta',
-      hierarchy: 'Easy → Urban → Lounge',
-      highlights: 'Full LED ön-arka farlar, dijital otomatik klima, 7 inç dokunmatik ekran (CarPlay/Android Auto), 16 inç stil jantlar ve deri direksiyon.',
-      note: 'Fiat Egea ailesinin açık ara en dengeli fiyat/performans paketidir.'
+      brand: 'Kia',
+      origin: 'Güney Kore',
+      hierarchy: 'Cool → Elegance → Prestige → GT-Line',
+      packages: [
+        { name: 'Cool', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Temel güvenlik, manuel/tek bölgeli klima, dokunmatik ekran ve giriş seviyesi jantlar.', note: 'Stonic, Rio ve Sportage ailesinin başlangıç seviyesidir.' },
+        { name: 'Elegance / Prestige', tier: 'high', tierLabel: 'Orta / Dolu', highlights: 'Çift kavisli panoramik ekran, ısıtmalı koltuk ve direksiyon, elektrikli bagaj, anahtarsız giriş ve akıllı hız sabitleyici.', note: 'Sportage ve Ceed’de Prestige donanımı aile kullanıcıları için eksiksizdir.' },
+        { name: 'GT-Line', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Özel GT-Line tamponlar, siyah tavan, süet/deri spor koltuklar, 19 inç jantlar ve Harman Kardon ses sistemi.', note: 'Sportif görünüm ve en üst donanımı birleştiren özel seridir.' }
+      ]
     },
     {
-      name: 'V1 / V2',
-      brands: 'Togg',
-      level: 'high',
-      levelLabel: 'Orta / Üst',
+      brand: 'Mercedes-Benz',
+      origin: 'Almanya',
+      hierarchy: 'Style → Progressive / Avantgarde → Exclusive → AMG Line (AMG Paket)',
+      packages: [
+        { name: 'Style / Progressive', tier: 'entry', tierLabel: 'Giriş / Orta', highlights: 'MBUX dijital kokpit, LED High Performance farlar, konfor süspansiyonu ve sade dış tampon tasarımı.', note: 'A, B ve GLA serilerinde yumuşak sürüş odaklı başlangıç-orta donanımlardır.' },
+        { name: 'Avantgarde / Exclusive', tier: 'high', tierLabel: 'Orta / Lüks', highlights: 'Krom dış detaylar, ambiyans aydınlatma, ahşap/alüminyum konsol, deri koltuklar ve (Exclusive’de) kaput üstü klasik Mercedes yıldızı.', note: 'C ve E Serisi’nde AMG Line’a göre daha yumuşak süspansiyon ve kalın yanaklı lastikle üstün konfor sağlar.' },
+        { name: 'AMG Line (AMG Paket)', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Elmas panjur ve agresif AMG tamponlar, alçaltılmış spor süspansiyon, delikli ön fren diskleri, altı düz spor direksiyon, Artico/Dinamica süet koltuklar ve siyah tavan.', note: 'Motor performans paketi değildir; ancak Türkiye’de Mercedes-Benz ikinci el piyasasında en hızlı satılan ve en çok değer koruyan pakettir.' }
+      ]
+    },
+    {
+      brand: 'Nissan',
+      origin: 'Japonya',
+      hierarchy: 'Visia / Tekna → Skypack → Platinum / Platinum Premium',
+      packages: [
+        { name: 'Tekna', tier: 'entry', tierLabel: 'Giriş / Orta', highlights: 'Çift bölgeli otomatik klima, geri görüş kamerası, temel güvenlik asistanları ve 17 inç jantlar.', note: 'Qashqai ve Juke’un başlangıç paketidir.' },
+        { name: 'Skypack', tier: 'mid', tierLabel: 'Orta / Üst', highlights: 'Panoramik cam tavan, tavan rayları, 18 inç elmas kesim jantlar, kablosuz şarj ve anahtarsız giriş-çalıştırma.', note: 'Qashqai ailesinde Türkiye’de en çok tercih edilen dengeli pakettir.' },
+        { name: 'Platinum / Platinum Premium', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Nappa deri masajlı koltuklar, Head-Up Display, 360° çevre görüş kamerası, elektrikli bagaj ve Bose ses sistemi.', note: 'Qashqai ve X-Trail’in tam donanımlı amiral paketidir.' }
+      ]
+    },
+    {
+      brand: 'Opel',
+      origin: 'Almanya',
+      hierarchy: 'Essentia / Edition → Enjoy / Elegance → Cosmo / Ultimate / GS',
+      packages: [
+        { name: 'Edition / Essentia', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'LED farlar, temel dokunmatik ekran, şerit takip ve hız sınırlayıcı; sade koltuk ve jant paketi.', note: 'Corsa, Astra ve Crossland serilerinde başlangıç donanımıdır.' },
+        { name: 'Elegance / Enjoy', tier: 'mid', tierLabel: 'Orta', highlights: 'Otomatik klima, alaşım jantlar, geri görüş kamerası, yağmur/far sensörleri ve konforlu AGR destekli koltuklar.', note: 'Günlük kullanımda en makul fiyat/donanım oranını sunar.' },
+        { name: 'GS / Ultimate / Cosmo', tier: 'sport', tierLabel: 'Dolu / Sportif', highlights: 'GS’de siyah tavan, kırmızı/siyah sportif detaylar ve spor koltuklar; Ultimate/Cosmo’da IntelliLux Matrix LED farlar, Alcantara/deri döşeme ve 360° kamera.', note: 'Yeni nesilde GS sportif zirveyi, Ultimate ise tam lüks donanımı temsil eder.' }
+      ]
+    },
+    {
+      brand: 'Peugeot',
+      origin: 'Fransa',
+      hierarchy: 'Active / Active Prime → Allure → GT / GT-Line',
+      packages: [
+        { name: 'Active / Active Prime', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Temel güvenlik, dijital klima, LED gündüz farları; Active Prime ile 16 inç alaşım jant ve dokunmatik ekran iyileşir.', note: '208, 2008 ve 3008 serilerinin başlangıç seviyesidir.' },
+        { name: 'Allure', tier: 'high', tierLabel: 'Orta / Üst', highlights: '3D i-Cockpit dijital gösterge, anahtarsız giriş-çalıştırma, yarı deri koltuklar, karartılmış arka camlar ve 17-18 inç elmas kesim jantlar.', note: 'Peugeot ailesinde konfor, şıklık ve fiyat dengesi en ideal pakettir.' },
+        { name: 'GT / GT-Line', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Black Diamond siyah tavan, özel GT ızgara, Full/Matrix LED farlar, alcantara spor koltuklar, ambiyans aydınlatma ve kulakçıklı spor direksiyon.', note: 'Hem görsel hem donanım olarak Peugeot’nun en çok aranan üst paketidir.' }
+      ]
+    },
+    {
+      brand: 'Renault',
+      origin: 'Fransa / Türkiye',
+      hierarchy: 'Joy / Equilibre → Touch / Evolution → Icon / Techno → Esprit Alpine',
+      packages: [
+        { name: 'Joy / Equilibre', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Manuel klima, kapaklı çelik jantlar, temel ses sistemi ve standart güvenlik ekipmanları.', note: 'Clio ve Megane’da filo kullanımında yaygındır; ikinci elde bakım geçmişi kontrol edilmelidir.' },
+        { name: 'Touch / Evolution', tier: 'mid', tierLabel: 'Orta', highlights: 'Dijital klima, 7 inç dokunmatik ekran, arka park sensörü, hız sabitleyici, LED farlar ve 16 inç alaşım jant.', note: 'Joy ile arasındaki fiyat farkını fazlasıyla hak eden en rasyonel aile paketidir.' },
+        { name: 'Icon / Techno / Esprit Alpine', tier: 'high', tierLabel: 'Dolu / Sportif', highlights: 'Eller serbest Renault kart, elektronik park freni, yarı deri/alcantara koltuklar, Multi-Sense sürüş modları; Esprit Alpine’de mavi dikişli sportif detaylar ve büyük jantlar.', note: 'Clio, Megane ve Austral’de üst düzey kabin kalitesi sunan zirve paketlerdir.' }
+      ]
+    },
+    {
+      brand: 'Seat',
+      origin: 'İspanya',
+      hierarchy: 'Reference → Style → Xcellence → FR (Formula Racing)',
+      packages: [
+        { name: 'Style', tier: 'mid', tierLabel: 'Giriş / Orta', highlights: 'Full LED farlar, otomatik klima, dijital ekran, 16-17 inç alaşım jant ve temel sürüş asistanları.', note: 'Leon, Ibiza ve Arona’da Türkiye’deki ana akım giriş-orta paketidir.' },
+        { name: 'FR (Formula Racing)', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Sportif FR tamponlar, kırmızı dikişli spor koltuk ve direksiyon, sürüş profili seçimi, sert spor süspansiyon ve ambiyans aydınlatma.', note: 'Seat Leon’un simgesi haline gelmiş, ikinci el likiditesi en yüksek özel sportif paketidir.' }
+      ]
+    },
+    {
+      brand: 'Skoda',
+      origin: 'Çekya',
+      hierarchy: 'Elite / Ambition → Premium / Style → Prestige / L&K / RS',
+      packages: [
+        { name: 'Elite / Ambition', tier: 'entry', tierLabel: 'Giriş / Orta', highlights: 'LED farlar, çift bölgeli klima, hız sabitleyici, 16 inç alaşım jant ve Skoda Simply Clever pratik çözümleri.', note: 'Octavia, Kamiq ve Scala’da giriş paketi olmasına rağmen temel konfor donanımları zengindir.' },
+        { name: 'Premium / Style', tier: 'mid', tierLabel: 'Orta / Üst', highlights: 'Dijital gösterge, anahtarsız giriş-çalıştırma, geri görüş kamerası, elektrikli katlanır aynalar ve 17 inç jantlar.', note: 'Octavia ve Superb’de en yüksek ikinci el talebine sahip dengeli donanımdır.' },
+        { name: 'Prestige / L&K (Laurin & Klement)', tier: 'high', tierLabel: 'Dolu / Lüks', highlights: 'Matrix LED farlar, elektrikli hafızalı deri/süet koltuklar, ısıtmalı arka koltuklar, Canton ses sistemi ve elektrikli bagaj.', note: 'Superb ve Kodiaq’ta premium D/E segmenti lüksünü sunan en üst pakettir.' }
+      ]
+    },
+    {
+      brand: 'Togg',
+      origin: 'Türkiye',
       hierarchy: 'V1 (Standart Donanım) → V2 (Üst Donanım)',
-      highlights: 'V1’de uçtan uca dijital kokpit ve temel sürüş asistanları standarttır; V2 ile elektrikli/ısıtmalı ön-arka koltuklar, elektrikli bagaj, 360° kamera, 19 inç jantlar ve gelişmiş ADAS özellikleri eklenir.',
-      note: 'İkinci el ve uzun yol kullanımında V2 Uzun Menzil kombinasyonu en yüksek talebi görür.'
+      packages: [
+        { name: 'V1', tier: 'mid', tierLabel: 'Standart / Orta', highlights: 'Uçtan uca 29 inç dijital ekran, 18 inç jantlar, kumaş koltuklar, çift bölgeli klima ve temel sürüş destekleri.', note: 'Standart ve uzun menzil seçenekleriyle sunulur; kış ve teknoloji paketleri opsiyonel eklenebilir.' },
+        { name: 'V2', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'Elektrikli ve hafızalı suni deri koltuklar, ön-arka koltuk ısıtma, elektrikli bagaj, 360° çevre görüş kamerası, 19 inç jantlar ve gelişmiş ADAS asistanları.', note: 'V2 Uzun Menzil kombinasyonu ikinci elde ve uzun yol kullanımında en çok tercih edilen versiyondur.' }
+      ]
     },
     {
-      name: 'Vision',
-      brands: 'Toyota',
-      level: 'entry',
-      levelLabel: 'Boş / Giriş',
-      hierarchy: 'Vision → Dream → Flame → Passion X-Pack',
-      highlights: 'Otomatik klima (2021+), Toyota Safety Sense temel paketi, 15/16 inç çelik jantlar ve sade kumaş iç mekan.',
-      note: 'Corolla’nın en ekonomik giriş paketidir; Vision Plus ile geri görüş kamerası ve alaşım jant gibi eklemeler gelir.'
+      brand: 'Toyota',
+      origin: 'Japonya / Türkiye',
+      hierarchy: 'Vision → Dream → Flame / Flame X-Pack → Passion X-Pack',
+      packages: [
+        { name: 'Vision', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Otomatik klima (2021+), Toyota Safety Sense temel güvenlik paketi, kapaklı çelik jantlar ve sade kumaş iç mekan.', note: 'Corolla’nın en ekonomik giriş paketidir; Vision Plus’ta geri görüş kamerası ve alaşım jant eklenir.' },
+        { name: 'Dream', tier: 'mid', tierLabel: 'Orta', highlights: 'Çift bölgeli otomatik klima, geri görüş kamerası, kablosuz şarj, dijital gösterge ve 16 inç alüminyum jantlar.', note: 'Corolla 12. nesilde temel eksikleri gideren en popüler fiyat/performans paketidir.' },
+        { name: 'Flame / Flame X-Pack', tier: 'high', tierLabel: 'Orta / Üst', highlights: 'Anahtarsız giriş-çalıştırma, 17 inç jant, ambiyans aydınlatma; X-Pack ile açılır sunroof ve kör nokta uyarısı gelir.', note: 'Sunroof isteyen Corolla kullanıcıları için en dengeli üst donanımdır.' },
+        { name: 'Passion X-Pack', tier: 'high', tierLabel: 'Dolu / Zirve', highlights: 'Head-Up Display (ön cam yansıtma), tam LED projektör farlar, deri/kumaş ısıtmalı koltuklar, sunroof ve tam güvenlik paketi.', note: 'Corolla ve C-HR ailelerinin en dolu versiyonudur.' }
+      ]
+    },
+    {
+      brand: 'Volkswagen',
+      origin: 'Almanya',
+      hierarchy: 'Güncel: Impression → Life → Style → R-Line  |  Önceki: Trendline → Comfortline → Highline',
+      packages: [
+        { name: 'Impression / Trendline', tier: 'entry', tierLabel: 'Boş / Giriş', highlights: 'Temel LED farlar, dijital ekran, manuel klima (eski Trendline) ve sade jant/koltuk donanımı.', note: 'Golf, Polo ve Caddy’de başlangıç paketidir; hız sabitleyici ve geri görüş kamerası opsiyonel olabilir.' },
+        { name: 'Life / Comfortline / Business', tier: 'mid', tierLabel: 'Orta', highlights: 'Çift/üç bölgeli Climatronic klima, ön-arka park sensörleri, hız sabitleyici, alaşım jantlar, kablosuz şarj ve konfor koltuklar.', note: 'Golf, Passat ve Tiguan’da en yaygın ve en dengeli aile paketleridir.' },
+        { name: 'Style / Highline / Elegance', tier: 'high', tierLabel: 'Dolu / Üst', highlights: 'IQ.Light Matrix LED farlar, alcantara/deri masajlı/ısıtmalı koltuklar, 30 renk ambiyans aydınlatma ve dijital kokpit.', note: 'Konfor ve prestij odaklı en dolu VW donanım seviyeleridir.' },
+        { name: 'R-Line', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'R-Line sportif ön-arka tamponlar, spor süspansiyon, R logolu entegre başlıklı spor koltuklar, siyah tavan ve 17-19 inç özel jantlar.', note: 'Golf, Tiguan, T-Roc ve Passat’ta ikinci el talebi ve görsel cazibesi en yüksek özel pakettir.' }
+      ]
+    },
+    {
+      brand: 'Volvo',
+      origin: 'İsveç',
+      hierarchy: 'Core / Momentum → Plus / Inscription → Ultra / R-Design',
+      packages: [
+        { name: 'Core / Momentum', tier: 'entry', tierLabel: 'Giriş / Orta', highlights: 'Volvo City Safety tam güvenlik paketi, Google yerleşik multimedya, LED Thor’un Çekici farlar ve elektrikli bagaj.', note: 'Giriş seviyesi olsa dahi aktif güvenlik donanımları üst paketlerle neredeyse aynıdır.' },
+        { name: 'Plus / Inscription / Ultra', tier: 'high', tierLabel: 'Dolu / Lüks', highlights: 'Orrefors kristal vites topuzu, havalandırmalı Nappa deri koltuklar, panoramik cam tavan, 360° kamera ve Harman Kardon / Bowers & Wilkins ses sistemi.', note: 'XC40, XC60, XC90 ve S90’da İskandinav lüksünü zirveye taşır.' },
+        { name: 'R-Design / Dark Tema', tier: 'sport', tierLabel: 'Sportif / Özel', highlights: 'Parlak siyah dış panjur ve cam çerçeveleri, sportif tamponlar, nubuk/deri yan destekli koltuklar ve sertleştirilmiş dinamik şasi.', note: 'Daha dinamik görünüm isteyen Volvo kullanıcılarının tercihidir.' }
+      ]
     }
   ];
 
@@ -723,7 +565,7 @@
   ];
 
   window.OtoKatalog.PagesContent = {
-    TRIM_PACKAGES: TRIM_PACKAGES,
+    BRAND_TRIM_GROUPS: BRAND_TRIM_GROUPS,
     KNOWLEDGE_ARTICLES: KNOWLEDGE_ARTICLES,
     FUEL_TYPES: FUEL_TYPES,
     FAQ_ITEMS: FAQ_ITEMS
