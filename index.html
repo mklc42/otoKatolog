@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OtoKatalog — 7 Katmanlı Vasıta Teknik Veri ve Kronik Sorun Rehberi</title>
+  <title>OtoKatalog — 7 Katmanlı Vasıta Teknik Veri, Donanım ve Kronik Sorun Rehberi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Üst Başlık, Geniş Arama Çubuğu ve Sayfa Ağacı -->
+  <!-- Üst Başlık, Navigasyon, Ortalanmış Arama Çubuğu ve Sayfa Ağacı -->
   <header class="site-header">
     <div class="header-top">
       <div class="brand-group">
@@ -21,17 +21,26 @@
           <span class="brand-mark" aria-hidden="true">OK</span>
           <span class="brand-text">
             <span class="brand-title">OtoKatalog</span>
-            <span class="brand-subtitle">7 Katmanlı Vasıta Teknik Özellik, Fabrika Verisi ve Kronik Sorun Arşivi</span>
+            <span class="brand-subtitle">Vasıta Teknik Veri &amp; Kronik Rehberi</span>
           </span>
         </button>
       </div>
+
+      <nav id="mainNav" class="main-nav" aria-label="Ana Sayfa Menüsü">
+        <button type="button" class="main-nav-link active" data-page="home">Ana Sayfa</button>
+        <button type="button" class="main-nav-link" data-page="packages">Donanım Paketleri (A–Z)</button>
+        <button type="button" class="main-nav-link" data-page="guides">Bilinmesi Gerekenler</button>
+        <button type="button" class="main-nav-link" data-page="fuels">Yakıt Türleri</button>
+        <button type="button" class="main-nav-link" data-page="faq">S.S.S.</button>
+        <button type="button" class="main-nav-link" data-page="contact">İletişim</button>
+      </nav>
 
       <div class="header-meta">
         <span id="catalogSummaryBadge" class="header-stat-badge mono">Yükleniyor...</span>
       </div>
     </div>
 
-    <!-- Sayfa Ağacının Hemen Üstünde Geniş ve Belirgin Otomobil Arama Çubuğu -->
+    <!-- Sayfa Ağacının Hemen Üstünde Ortalanmış Geniş Otomobil Arama Çubuğu -->
     <div class="search-banner">
       <div class="search-banner-inner">
         <div class="header-search-wrap">
@@ -69,9 +78,65 @@
     </aside>
 
     <main id="mainPanel" class="main-panel" tabindex="-1">
-      <!-- Dinamik İçerik: Açılış 4 Kategori Özeti, Katman Dizini veya Seviye 7 Araç Teknik Dosyası -->
+      <!-- Dinamik İçerik: Ana Sayfa, 5 Rehber/Bilgi Sayfası, Katman Dizini veya Seviye 7 Araç Dosyası -->
     </main>
   </div>
+
+  <!-- Site Altbilgisi (Footer) — Tüm Sayfalarda Ortak -->
+  <footer id="siteFooter" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand-row">
+            <span class="brand-mark" aria-hidden="true">OK</span>
+            <span class="brand-title">OtoKatalog</span>
+          </div>
+          <p class="footer-desc">
+            7 katmanlı vasıta sınıflandırması, marka ve alt modellere göre kronik sorunlar, teknik özellikler, fabrika verileri, donanım paketleri ve sürücü rehberleri sunan bağımsız otomotiv veri arşivi.
+          </p>
+          <span id="footerStatsText" class="footer-stat-line mono">10 Kategori · 2.603 Versiyon</span>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Vasıta Kategorileri</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Otomobil">Otomobil</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Arazi, SUV &amp; Pickup">Arazi, SUV &amp; Pickup</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Elektrikli Araçlar">Elektrikli Araçlar</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Minivan &amp; Panelvan">Minivan &amp; Panelvan</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Motosiklet">Motosiklet</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Klasik Araçlar">Klasik Araçlar</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Otomotiv Rehberleri</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-page="home">Öne Çıkan 4 Liste</button></li>
+            <li><button type="button" class="footer-link-btn" data-page="packages">Donanım Paketleri (A–Z)</button></li>
+            <li><button type="button" class="footer-link-btn" data-page="guides">Bilinmesi Gerekenler</button></li>
+            <li><button type="button" class="footer-link-btn" data-page="fuels">Vasıta Yakıt Türleri</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Bilgi &amp; Destek</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-page="faq">Sıkça Sorulan Sorular (S.S.S.)</button></li>
+            <li><button type="button" class="footer-link-btn" data-page="contact">İletişim &amp; Veri Bildirimi</button></li>
+          </ul>
+          <p class="footer-note">
+            Sayfadaki teknik değerler ve kronik notlar bilgilendirme amaçlıdır; satın alma öncesi mutlaka yetkili ekspertiz ve servis kontrolü önerilir.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 OtoKatalog — Vasıta Teknik Veri ve Kronik Sorun Rehberi</span>
+        <span class="mono">7 Katmanlı XML Katalog Mimarisi</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- Veri Dosyaları, XML Yükleyici ve Uygulama Betikleri -->
   <script src="js/data/otomobil.js"></script>
@@ -83,6 +148,7 @@
   <script src="js/data/vasita-xml-bundle.js"></script>
   <script src="js/data/xml-loader.js"></script>
   <script src="js/data/dossier-resolver.js"></script>
+  <script src="js/data/pages-content.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
