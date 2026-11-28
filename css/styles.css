@@ -194,6 +194,7 @@ button {
   padding: 0 20px;
   display: flex;
   align-items: stretch;
+  justify-content: center;
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -888,7 +889,12 @@ button {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+}
+
+.showcase-box-header > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .showcase-box-title {
@@ -1133,6 +1139,8 @@ button {
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-accent {
@@ -2461,10 +2469,14 @@ button {
 
 @media (max-width: 640px) {
   .header-top,
+  .primary-nav-inner,
   .search-banner-inner,
   .page-tree-inner {
     padding-left: 12px;
     padding-right: 12px;
+  }
+  .primary-nav-inner {
+    justify-content: flex-start;
   }
   .article-grid,
   .fuel-grid,

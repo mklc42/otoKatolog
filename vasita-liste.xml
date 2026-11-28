@@ -7856,35 +7856,6 @@
       </MarkaGrup>
     </Kategori>
     <Kategori seviye="2" ad="Ticari Araçlar">
-      <MarkaGrup seviye="3" ad="Taksi">
-        <ModelSeri seviye="4" ad="Fiat">
-          <MotorAltSeri seviye="5" ad="Egea">
-            <DonanimPaket seviye="6" ad="1.3 Multijet">
-              <Versiyon seviye="7">Easy / Urban</Versiyon>
-            </DonanimPaket>
-            <DonanimPaket seviye="6" ad="1.4 Fire">
-              <Versiyon seviye="7">Easy / Urban</Versiyon>
-            </DonanimPaket>
-          </MotorAltSeri>
-        </ModelSeri>
-        <ModelSeri seviye="4" ad="Toyota">
-          <MotorAltSeri seviye="5" ad="Corolla">
-            <DonanimPaket seviye="6" ad="1.5">
-              <Versiyon seviye="7">Vision / Dream</Versiyon>
-            </DonanimPaket>
-            <DonanimPaket seviye="6" ad="1.8 Hybrid">
-              <Versiyon seviye="7">Dream / Flame</Versiyon>
-            </DonanimPaket>
-          </MotorAltSeri>
-        </ModelSeri>
-        <ModelSeri seviye="4" ad="Renault">
-          <MotorAltSeri seviye="5" ad="Megane">
-            <DonanimPaket seviye="6" ad="1.5 Blue dCi">
-              <Versiyon seviye="7">Joy / Touch</Versiyon>
-            </DonanimPaket>
-          </MotorAltSeri>
-        </ModelSeri>
-      </MarkaGrup>
       <MarkaGrup seviye="3" ad="Minibüs &amp; Midibüs">
         <ModelSeri seviye="4" ad="Ford">
           <MotorAltSeri seviye="5" ad="Transit Minibüs">
