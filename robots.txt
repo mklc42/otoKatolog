@@ -9,5 +9,4 @@ Disallow: /vasita-liste.xml
 User-agent: Mediapartners-Google
 Allow: /
 
-# Site haritasi eklediginizde asagidaki satirin basindaki # isaretini kaldirip alan adinizi yazin:
-# Sitemap: https://alanadiniz.com/sitemap.xml
+Sitemap: https://otokatolog.mehmetkalayci.com/sitemap.xml
