@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-adsense-account" content="ca-pub-2336678399090618">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OtoKatalog — Vasıta Teknik Veri, Donanım ve Kronik Sorun Rehberi</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body data-page="home">
   <!-- Üst Başlık, Belirgin Navigasyon Çubuğu, Ortalanmış Arama ve Sayfa Ağacı -->
   <header class="site-header">
     <div class="header-top">
       <div class="brand-group">
         <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Vasıta Kategorilerini Aç">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
         </button>
         <a href="index.html" class="brand-home-link" aria-label="OtoKatalog Ana Sayfa">
           <span class="brand-mark" aria-hidden="true">OK</span>
@@ -29,7 +38,8 @@
       </div>
 
       <div class="header-meta">
-        <a href="https://mehmetkalayci.com" target="_blank" rel="noopener noreferrer" class="header-owner-link">Proje Sahibi: <strong>Mehmet KALAYCI</strong></a>
+        <a href="https://mehmetkalayci.com" target="_blank" rel="noopener noreferrer" class="header-owner-link">Proje
+          Sahibi: <strong>Mehmet KALAYCI</strong></a>
       </div>
     </div>
 
@@ -37,27 +47,55 @@
     <nav class="primary-nav-bar" aria-label="Ana Site Navigasyonu">
       <div class="primary-nav-inner">
         <a href="index.html" class="main-nav-link active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+          </svg>
           <span>Ana Sayfa</span>
         </a>
         <a href="donanim-paketleri.html" class="main-nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
           <span>Donanım Paketleri</span>
         </a>
         <a href="bilinmesi-gerekenler.html" class="main-nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
           <span>Bilinmesi Gerekenler</span>
         </a>
         <a href="yakit-turleri.html" class="main-nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M3 22h12"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-7l-3-3"/><rect x="6" y="7" width="6" height="4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+            <path d="M3 22h12" />
+            <path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-7l-3-3" />
+            <rect x="6" y="7" width="6" height="4" />
+          </svg>
           <span>Yakıt Türleri</span>
         </a>
         <a href="sss.html" class="main-nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
           <span>S.S.S.</span>
         </a>
         <a href="iletisim.html" class="main-nav-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
           <span>İletişim</span>
         </a>
       </div>
@@ -67,9 +105,16 @@
     <div class="search-banner">
       <div class="search-banner-inner">
         <div class="header-search-wrap">
-          <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="globalSearchInput" class="header-search-input" placeholder="Otomobil, SUV, motosiklet, marka, model veya motor ara (ör. Golf 1.6 TDI, Corolla Hybrid, T10X, Egea 1.4 Fire)..." autocomplete="off" aria-label="Otomobil ve vasıta ara">
-          <button type="button" id="globalSearchClear" class="header-search-clear" aria-label="Aramayı temizle">×</button>
+          <svg class="header-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="search" id="globalSearchInput" class="header-search-input"
+            placeholder="Otomobil, SUV, motosiklet, marka, model veya motor ara (ör. Golf 1.6 TDI, Corolla Hybrid, T10X, Egea 1.4 Fire)..."
+            autocomplete="off" aria-label="Otomobil ve vasıta ara">
+          <button type="button" id="globalSearchClear" class="header-search-clear"
+            aria-label="Aramayı temizle">×</button>
           <div id="globalSearchDropdown" class="search-dropdown" role="listbox" aria-label="Arama sonuçları"></div>
         </div>
       </div>
@@ -79,7 +124,13 @@
     <nav class="page-tree-bar" aria-label="Site Ağacı">
       <div class="page-tree-inner">
         <div class="page-tree-prefix">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15h4"/><path d="M7 9h8"/><path d="M11 15v-3h6"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 15h4" />
+            <path d="M7 9h8" />
+            <path d="M11 15v-3h6" />
+          </svg>
           <span>Site Ağacı</span>
         </div>
         <ol id="pageTreeList" class="page-tree-list"></ol>
@@ -95,7 +146,8 @@
           <h2 class="sidebar-heading">Vasıta Kategorileri</h2>
           <button type="button" id="collapseAllBtn" class="sidebar-action-link">Tümünü Daralt</button>
         </div>
-        <input type="text" id="sidebarFilterInput" class="sidebar-filter-input" placeholder="Kategori, marka veya model filtrele...">
+        <input type="text" id="sidebarFilterInput" class="sidebar-filter-input"
+          placeholder="Kategori, marka veya model filtrele...">
       </div>
       <div id="categoryTree" class="tree-scroll" role="tree" aria-label="7 Katmanlı Vasıta Ağacı"></div>
     </aside>
@@ -113,7 +165,8 @@
             <span class="brand-title">OtoKatalog</span>
           </div>
           <p class="footer-desc">
-            Vasıta sınıflandırması, marka ve alt modellere göre kronik sorunlar, teknik özellikler, fabrika verileri, donanım paketleri ve sürücü rehberleri sunan bağımsız otomotiv bilgi rehberi.
+            Vasıta sınıflandırması, marka ve alt modellere göre kronik sorunlar, teknik özellikler, fabrika verileri,
+            donanım paketleri ve sürücü rehberleri sunan bağımsız otomotiv bilgi rehberi.
           </p>
           <span id="footerStatsText" class="footer-stat-line mono">10 Kategori · 2.603 Versiyon</span>
         </div>
@@ -122,11 +175,15 @@
           <h3 class="footer-heading">Vasıta Kategorileri</h3>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-footer-cat="Otomobil">Otomobil</button></li>
-            <li><button type="button" class="footer-link-btn" data-footer-cat="Arazi, SUV &amp; Pickup">Arazi, SUV &amp; Pickup</button></li>
-            <li><button type="button" class="footer-link-btn" data-footer-cat="Elektrikli Araçlar">Elektrikli Araçlar</button></li>
-            <li><button type="button" class="footer-link-btn" data-footer-cat="Minivan &amp; Panelvan">Minivan &amp; Panelvan</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Arazi, SUV &amp; Pickup">Arazi, SUV &amp;
+                Pickup</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Elektrikli Araçlar">Elektrikli
+                Araçlar</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Minivan &amp; Panelvan">Minivan &amp;
+                Panelvan</button></li>
             <li><button type="button" class="footer-link-btn" data-footer-cat="Motosiklet">Motosiklet</button></li>
-            <li><button type="button" class="footer-link-btn" data-footer-cat="Klasik Araçlar">Klasik Araçlar</button></li>
+            <li><button type="button" class="footer-link-btn" data-footer-cat="Klasik Araçlar">Klasik Araçlar</button>
+            </li>
           </ul>
         </div>
 
@@ -147,13 +204,16 @@
             <li><a href="iletisim.html" class="footer-link-btn">İletişim &amp; Veri Bildirimi</a></li>
           </ul>
           <p class="footer-note">
-            Sayfadaki teknik değerler ve kronik notlar bilgilendirme amaçlıdır; satın alma öncesi mutlaka yetkili ekspertiz ve servis kontrolü önerilir.
+            Sayfadaki teknik değerler ve kronik notlar bilgilendirme amaçlıdır; satın alma öncesi mutlaka yetkili
+            ekspertiz ve servis kontrolü önerilir.
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>Mehmet KALAYCI (<a href="https://mehmetkalayci.com" target="_blank" rel="noopener noreferrer" class="footer-link-btn">mehmetkalayci.com</a>) © 2026 OtoKatalog — Vasıta Teknik Veri ve Kronik Sorun Rehberi / Tüm hakları saklıdır.</span>
+        <span>Mehmet KALAYCI (<a href="https://mehmetkalayci.com" target="_blank" rel="noopener noreferrer"
+            class="footer-link-btn">mehmetkalayci.com</a>) © 2026 OtoKatalog — Vasıta Teknik Veri ve Kronik Sorun
+          Rehberi / Tüm hakları saklıdır.</span>
         <span>Bu sayfadaki veriler kesinlik taşımaz; bilgi amaçlı bir rehber olarak hazırlanmıştır.</span>
       </div>
     </div>
@@ -171,4 +231,5 @@
   <script src="js/data/pages-content.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

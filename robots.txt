@@ -1,0 +1,13 @@
+# OtoKatalog robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /vasita-liste.xml
+
+# Google AdSense tarayicisi icin tam erisim
+User-agent: Mediapartners-Google
+Allow: /
+
+# Site haritasi eklediginizde asagidaki satirin basindaki # isaretini kaldirip alan adinizi yazin:
+# Sitemap: https://alanadiniz.com/sitemap.xml
