@@ -1298,11 +1298,11 @@
       '<button type="button" class="section-tab' + (tab === 'user' ? ' active' : '') + '" data-section-tab="user">Kullanıcıların Sık Karşılaştığı Sorunlar <span class="section-tab-count">' + userIssuesCount + '</span></button>' +
       '</div>';
 
-    html += '<div class="dossier-sections">';
+    html += '<div class="dossier-sections' + (tab !== 'all' ? ' single-focus' : '') + '">';
 
     const hideChronic = tab !== 'all' && tab !== 'chronic' ? ' hidden' : '';
     html +=
-      '<section class="dossier-section' + hideChronic + '" id="sec-chronic">' +
+      '<section class="dossier-section card-top-chronic' + hideChronic + '" id="sec-chronic">' +
       '<div class="section-header">' +
       '<div class="section-title-group">' +
       '<h2 class="section-title">Kronik Sorunlar ve Mekanik Riskler</h2>' +
@@ -1333,7 +1333,7 @@
 
     const hideSpecs = tab !== 'all' && tab !== 'specs' ? ' hidden' : '';
     html +=
-      '<section class="dossier-section' + hideSpecs + '" id="sec-specs">' +
+      '<section class="dossier-section card-top-specs' + hideSpecs + '" id="sec-specs">' +
       '<div class="section-header">' +
       '<div class="section-title-group">' +
       '<h2 class="section-title">Teknik Özellikler</h2>' +
@@ -1351,7 +1351,7 @@
 
     const hideFactory = tab !== 'all' && tab !== 'factory' ? ' hidden' : '';
     html +=
-      '<section class="dossier-section' + hideFactory + '" id="sec-factory">' +
+      '<section class="dossier-section card-top-factory' + hideFactory + '" id="sec-factory">' +
       '<div class="section-header">' +
       '<div class="section-title-group">' +
       '<h2 class="section-title">Fabrika Verileri</h2>' +
@@ -1369,7 +1369,7 @@
 
     const hideUser = tab !== 'all' && tab !== 'user' ? ' hidden' : '';
     html +=
-      '<section class="dossier-section' + hideUser + '" id="sec-user">' +
+      '<section class="dossier-section card-top-user' + hideUser + '" id="sec-user">' +
       '<div class="section-header">' +
       '<div class="section-title-group">' +
       '<h2 class="section-title">Kullanıcıların Sık Karşılaştığı Sorunlar</h2>' +
