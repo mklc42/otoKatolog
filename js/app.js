@@ -1936,5 +1936,48 @@
     }
   }
 
+  function initCookieBanner() {
+    var CONSENT_KEY = 'mk_cookie_consent';
+    try {
+      if (localStorage.getItem(CONSENT_KEY) || document.getElementById('cookie-consent-banner')) {
+        return;
+      }
+    } catch (e) {
+      return;
+    }
+
+    var banner = document.createElement('aside');
+    banner.id = 'cookie-consent-banner';
+    banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Çerez Bilgilendirmesi');
+    banner.innerHTML =
+      '<p class="cookie-banner-text">' +
+      'Bu web sitesi, deneyiminizi iyileştirmek ve Google AdSense aracılığıyla ilgili reklamlar sunabilmek için çerezler kullanır. ' +
+      'Detaylı bilgi için <a href="https://mehmetkalayci.com/cerez-politikasi.html">Çerez Politikası</a> ve ' +
+      '<a href="https://mehmetkalayci.com/gizlilik-politikasi.html">Gizlilik Politikası</a> sayfalarını inceleyebilirsiniz.' +
+      '</p>' +
+      '<div class="cookie-banner-actions">' +
+      '<button type="button" class="cookie-btn cookie-btn-essential" data-consent="essential">Sadece Zorunlu</button>' +
+      '<button type="button" class="cookie-btn cookie-btn-accept" data-consent="accepted">Kabul Et</button>' +
+      '</div>';
+
+    banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var choice = btn.getAttribute('data-consent');
+        try {
+          localStorage.setItem(CONSENT_KEY, JSON.stringify({
+            choice: choice,
+            timestamp: new Date().toISOString()
+          }));
+        } catch (e) { /* ignore storage errors */ }
+        banner.remove();
+      });
+    });
+
+    document.body.appendChild(banner);
+  }
+
+  initCookieBanner();
   init();
 })();
