@@ -3129,14 +3129,50 @@ button {
   }
 }
 
-/* Legal Footer Links & Cookie Consent Banner */
+/* Social & Legal Footer Links & Cookie Consent Banner */
+.footer-social-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--chrome-border-strong);
+}
+
+.footer-social-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--chrome-surface);
+  border: 1px solid var(--chrome-border-strong);
+  color: var(--chrome-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.footer-social-bar a:hover {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.footer-social-bar svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 .footer-legal-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
-  padding-top: 14px;
-  margin-top: 14px;
-  border-top: 1px solid var(--chrome-border-strong);
+  padding-top: 12px;
+  margin-top: 10px;
   font-size: 12.5px;
 }
 
